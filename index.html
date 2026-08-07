@@ -3056,16 +3056,25 @@ document.getElementById('back-to-top').addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
+// The one list of real pages, shared by the back/forward handler and by the
+// initial load below so the two can't drift apart.
+const KNOWN_PAGES = ['home', 'recruitment', 'brothers', 'leadership', 'awards', 'photos', 'alumni', 'portal'];
+
+// Turn a URL hash into a page name, or null if it isn't one of ours.
+// Matching is case-insensitive so a shared "#Portal" link still works.
+function pageFromHash(rawHash) {
+  const hash = (rawHash || '').replace(/^#/, '').trim().toLowerCase();
+  return KNOWN_PAGES.includes(hash) ? hash : null;
+}
+
 // Handle browser back/forward — only act on a real hash change for a known page
 window.addEventListener('popstate', () => {
-  const hash = window.location.hash.replace('#', '');
-  // Ignore empty hash (iOS URL bar changes can clear it); stay on current page
-  if (!hash) return;
-  // Only navigate if the hash matches a known page and is different from current
-  const knownPages = ['home', 'recruitment', 'brothers', 'leadership', 'awards', 'photos', 'alumni', 'portal'];
-  if (!knownPages.includes(hash)) return;
-  if (hash === currentPage) return;
-  showPage(hash);
+  // Ignore empty or unrecognized hashes (iOS URL bar changes can clear it);
+  // stay on the current page rather than navigating somewhere wrong.
+  const page = pageFromHash(window.location.hash);
+  if (!page) return;
+  if (page === currentPage) return;
+  showPage(page);
 });
 
 // ==================== PILLAR CARD 3D INTERACTIONS ====================
@@ -4208,9 +4217,13 @@ function lockPortal() {
 })();
 
 // ==================== INIT PAGE FROM HASH ====================
-const initHash = window.location.hash.replace('#', '') || 'home';
-if (initHash !== 'home') {
-  showPage(initHash);
+// Anything we don't recognize (stale bookmark, mistyped fragment, a link to a
+// section that no longer exists) falls through to the normal home view. This
+// used to call showPage() with the raw hash, which matched no .page-content and
+// left the visitor staring at a blank page.
+const initPage = pageFromHash(window.location.hash);
+if (initPage && initPage !== 'home') {
+  showPage(initPage);
 }
 // Home hero is light-themed — navbar stays in default (dark text) mode by default
 </script>
