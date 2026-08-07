@@ -13,11 +13,16 @@
 > H4 is half done: the GSAP tag now carries an SRI hash, while the Tailwind CDN
 > remains an accepted risk because its URL is unversioned.
 >
-> **Also changed since:** the shared portal password is now a five-word
-> passphrase and `seed-password.js` enforces a 16-character minimum, so the
-> "4-character minimum" noted under H1 no longer applies.
->
 > **Still open:** M3, M4, M5, M6 and every Low finding.
+>
+> **Password length is a known, accepted risk.** The shared portal password was
+> briefly replaced with a five-word passphrase and then deliberately reverted to
+> the short one members already knew, to avoid re-communicating a new password to
+> ~150 people. `seed-password.js` is back to a 4-character minimum. The "4
+> character minimum" caveat under H1 therefore still applies, and the portal's
+> defense against guessing rests almost entirely on the rate limiter rather than
+> on the password itself. Worth revisiting at the start of a term, when the
+> chapter is already circulating information and a rotation costs little.
 
 ---
 

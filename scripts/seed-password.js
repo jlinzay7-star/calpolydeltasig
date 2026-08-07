@@ -87,10 +87,13 @@ function prompt(question) {
     if (pw1 !== pw2) { console.error('\n❌ Passwords do not match.'); process.exit(1); }
   }
 
-  // The chapter shares one password that gets spoken aloud at meetings, so
-  // length is the only lever that actually makes guessing expensive. A four-word
-  // passphrase clears this comfortably and is still easy to say.
-  const MIN_LENGTH = 16;
+  // Floor is deliberately low: the chapter reuses one short password that
+  // members already know, and rotating it means re-communicating it to ~150
+  // people. Length is the main thing that makes guessing expensive, so with it
+  // low the defense rests on the rate limiter in verify-password (10 failures
+  // per IP per 15 min, plus a chapter-wide brake). Raise this back to 16 the
+  // next time the chapter is willing to circulate a new password.
+  const MIN_LENGTH = 4;
   if (pw1.length < MIN_LENGTH) {
     console.error(`\n❌ Use at least ${MIN_LENGTH} characters.`);
     process.exit(1);
