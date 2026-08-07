@@ -1,0 +1,55 @@
+-- ==============================================================
+-- Cal Poly Delta Sigma Pi — Portal Backend
+-- Migration 002: index auth_attempts by time.
+--
+-- Run this once in the Supabase SQL Editor (Dashboard → SQL Editor),
+-- the same way 001_init.sql was run. Safe to run more than once.
+-- ==============================================================
+
+-- WHY THIS EXISTS
+--
+-- Two queries filter auth_attempts on attempted_at with no usable index, so
+-- Postgres reads the whole table for each one. Both run on the login path, and
+-- both get slower every time anyone logs in:
+--
+--   1. The chapter-wide failure count in verify-password:
+--        WHERE success = false AND attempted_at > now() - interval '15 minutes'
+--   2. The 30-day retention delete in trim_auth_attempts() from 001, which
+--      fires on every insert:
+--        WHERE attempted_at < now() - interval '30 days'
+--
+-- The existing index from 001 is (ip_address, attempted_at). Its leading column
+-- is ip_address, so it can only serve the per-IP lookup. Neither query above
+-- filters on ip_address, so neither can use it.
+--
+-- WHY (attempted_at) AND NOT (success, attempted_at)
+--
+-- A single index on attempted_at serves BOTH queries. (success, attempted_at)
+-- would serve query 1 marginally better but is useless for query 2, because
+-- the retention delete doesn't filter on success at all — that would mean
+-- carrying two indexes and paying for both on every insert.
+--
+-- Query 1 gives up very little here: the 15-minute window is a tiny slice of a
+-- 30-day table, so the range scan returns few rows and filtering success on top
+-- of them is trivial.
+CREATE INDEX IF NOT EXISTS idx_auth_attempts_time
+  ON public.auth_attempts (attempted_at);
+
+-- ==============================================================
+-- RETENTION
+--
+-- Nothing to add. 001 already installed trim_auth_attempts_trigger, which
+-- deletes rows older than 30 days after every insert. That is the lowest
+-- maintenance option available — no extensions, no scheduler, no dashboard
+-- job to remember — and the index above is what makes it cheap. Leaving it
+-- alone on purpose.
+--
+-- To confirm the trigger is actually installed on your database:
+--   SELECT tgname FROM pg_trigger
+--   WHERE tgrelid = 'public.auth_attempts'::regclass AND NOT tgisinternal;
+--
+-- To confirm this index is being used (look for "Index Scan using
+-- idx_auth_attempts_time", not "Seq Scan"):
+--   EXPLAIN ANALYZE SELECT count(*) FROM auth_attempts
+--   WHERE success = false AND attempted_at > now() - interval '15 minutes';
+-- ==============================================================
