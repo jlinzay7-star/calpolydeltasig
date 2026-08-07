@@ -1,7 +1,8 @@
 // Supabase Edge Function — verify-password
 // Runs on Deno. Called by the frontend when a brother enters the portal password.
 // Responsibilities:
-//   1. Rate-limit (5 failed attempts per IP per 15 min)
+//   1. Rate-limit per IP — see PER_IP_FAILURE_LIMIT. Fails OPEN: an
+//      unresolvable address skips the check rather than sharing a bucket.
 //   2. Slow down (do NOT block) once chapter-wide failures spike — see GLOBAL_FAILURE_LIMIT
 //   3. Compare submitted password against the bcrypt hash in portal_access
 //   4. Log the attempt (success or failure) — awaited, never fire-and-forget
@@ -33,6 +34,19 @@ function corsHeaders(origin: string | null) {
   };
 }
 
+// ---- Per-IP failure limit ----
+// Deliberately generous. Campus NAT puts many members behind one public
+// address, so a tight limit would lock out everyone sharing that address the
+// moment a handful of them mistyped. 100 tolerates roughly 50 members behind a
+// single NAT each failing twice inside the window, which is the worst
+// shared-address burst worth planning for.
+//
+// It still costs a single attacker two orders of magnitude: without a limit,
+// one connection can push several thousand guesses through here in 15 minutes.
+// Per-IP is a coarse backstop against a naive attacker; a determined one rotates
+// addresses and is handled by the chapter-wide brake below.
+const PER_IP_FAILURE_LIMIT = 100;
+
 // ---- Chapter-wide failure brake ----
 // The per-IP limit above is defeated by an attacker who rotates source IPs, so
 // we also watch total failures across everyone. This deliberately does NOT block:
@@ -57,11 +71,17 @@ const GLOBAL_FAILURE_DELAY_MS = 2000;
 //
 // We therefore scan from the END. We also skip private/loopback addresses,
 // because internal hops between the edge and this isolate can append their own
-// RFC1918 addresses; keying on one of those would collapse every brother onto a
-// single bucket and lock out the whole chapter at 5 failures.
+// RFC1918 addresses.
 //
-// Net effect: the value returned is the last publicly-routable address in the
-// chain, which is the one the edge observed the connection coming from.
+// Returns the last publicly-routable address in the chain — the one the edge
+// observed the connection coming from — or null if there isn't one. Null means
+// "don't rate-limit per IP for this request" rather than any shared placeholder
+// key: bucketing unrelated callers together would let a handful of bad guesses
+// lock out the entire chapter. See the fail-open branch in the handler.
+//
+// Note this is not a hole an attacker can steer into. Producing null requires
+// the chain to contain no public address, and the edge always appends the real
+// connecting address, so a caller cannot suppress it by sending private values.
 function isPrivateAddress(ip: string): boolean {
   if (ip.includes(":")) {
     // IPv6: loopback, link-local (fe80::/10), unique-local (fc00::/7).
@@ -79,7 +99,7 @@ function isPrivateAddress(ip: string): boolean {
   return false;
 }
 
-function clientIp(req: Request): string {
+function clientIp(req: Request): string | null {
   const chain = (req.headers.get("x-forwarded-for") || "")
     .split(",")
     .map((p) => p.trim())
@@ -87,10 +107,10 @@ function clientIp(req: Request): string {
   for (let i = chain.length - 1; i >= 0; i--) {
     if (!isPrivateAddress(chain[i])) return chain[i];
   }
-  // Fallbacks, only reached if x-forwarded-for is absent or entirely private.
+  // Fallback, only reached if x-forwarded-for is absent or entirely private.
   const cf = req.headers.get("cf-connecting-ip")?.trim();
-  if (cf) return cf;
-  return chain.length ? chain[chain.length - 1] : "unknown";
+  if (cf && !isPrivateAddress(cf)) return cf;
+  return null;
 }
 
 async function getJwtKey(): Promise<CryptoKey> {
@@ -138,19 +158,36 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
 
-    // ---- Rate limit: 5 failed attempts per IP per 15 min ----
+    // ---- Rate limit: failed attempts per IP per 15 min ----
+    // Fails OPEN. If we could not resolve a public address we skip this check
+    // entirely rather than bucketing the request under a shared placeholder,
+    // because a shared bucket means a handful of bad guesses from anywhere locks
+    // out every brother. The chapter-wide brake below still covers the aggregate.
     const fifteenMinAgo = new Date(Date.now() - 15 * 60 * 1000).toISOString();
-    const { count: recentFailures } = await supabase
-      .from("auth_attempts")
-      .select("id", { count: "exact", head: true })
-      .eq("ip_address", ip)
-      .eq("success", false)
-      .gt("attempted_at", fifteenMinAgo);
+    if (ip) {
+      const { count: recentFailures } = await supabase
+        .from("auth_attempts")
+        .select("id", { count: "exact", head: true })
+        .eq("ip_address", ip)
+        .eq("success", false)
+        .gt("attempted_at", fifteenMinAgo);
 
-    if ((recentFailures ?? 0) >= 5) {
-      return new Response(
-        JSON.stringify({ error: "Too many attempts. Try again in 15 minutes." }),
-        { status: 429, headers: { ...headers, "content-type": "application/json" } },
+      if ((recentFailures ?? 0) >= PER_IP_FAILURE_LIMIT) {
+        return new Response(
+          JSON.stringify({ error: "Too many attempts. Try again in 15 minutes." }),
+          { status: 429, headers: { ...headers, "content-type": "application/json" } },
+        );
+      }
+    } else {
+      // Should never fire in normal operation. If it shows up in the logs, the
+      // headers below say why, and the per-IP limit is off until it's fixed.
+      console.warn(
+        "per-IP rate limit SKIPPED: no public client address resolved",
+        JSON.stringify({
+          "x-forwarded-for": req.headers.get("x-forwarded-for"),
+          "cf-connecting-ip": req.headers.get("cf-connecting-ip"),
+          "x-real-ip": req.headers.get("x-real-ip"),
+        }),
       );
     }
 
@@ -190,9 +227,12 @@ serve(async (req) => {
     // tears down the isolate after the response — meaning failed attempts were
     // never recorded and the per-IP limit above never fired for anyone. The
     // extra round-trip is the price of the limiter actually working.
+    // "unknown" only ever lands here when the address was unresolvable. It can
+    // never collide with a real key, so the per-IP query above stays accurate
+    // while the row still counts toward the chapter-wide total.
     const { error: logErr } = await supabase
       .from("auth_attempts")
-      .insert({ ip_address: ip, success: ok });
+      .insert({ ip_address: ip ?? "unknown", success: ok });
     if (logErr) console.error("auth_attempts insert failed", logErr);
 
     if (!ok) {
