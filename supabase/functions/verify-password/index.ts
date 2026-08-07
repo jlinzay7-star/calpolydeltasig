@@ -35,17 +35,17 @@ function corsHeaders(origin: string | null) {
 }
 
 // ---- Per-IP failure limit ----
-// Deliberately generous. Campus NAT puts many members behind one public
-// address, so a tight limit would lock out everyone sharing that address the
-// moment a handful of them mistyped. 100 tolerates roughly 50 members behind a
-// single NAT each failing twice inside the window, which is the worst
-// shared-address burst worth planning for.
+// Sized against real traffic, which is small: ~150 members logging in a handful
+// of times per semester, so low tens of logins per day at absolute peak.
+// Legitimate failures are rarer still, because someone who forgets the shared
+// password asks a brother after two or three tries rather than grinding.
 //
-// It still costs a single attacker two orders of magnitude: without a limit,
-// one connection can push several thousand guesses through here in 15 minutes.
-// Per-IP is a coarse backstop against a naive attacker; a determined one rotates
-// addresses and is handled by the chapter-wide brake below.
-const PER_IP_FAILURE_LIMIT = 100;
+// 10 failures per 15 minutes leaves room for several members behind the same
+// campus NAT each mistyping twice in the same window, which already exceeds
+// anything this traffic volume can realistically produce. It caps a single
+// address at ~960 guesses a day, against several thousand per 15 minutes if
+// unlimited.
+const PER_IP_FAILURE_LIMIT = 10;
 
 // ---- Chapter-wide failure brake ----
 // The per-IP limit above is defeated by an attacker who rotates source IPs, so
@@ -54,11 +54,14 @@ const PER_IP_FAILURE_LIMIT = 100;
 // It only makes each wrong guess slow, which costs an attacker far more than it
 // costs a brother who fat-fingered the password once.
 //
-// 400 per 15 min is roughly 2.5x the worst legitimate burst we can construct:
-// ~150 members, half of them hitting the portal in the same 15 minutes right
-// after a rush announcement, each mistyping twice, is ~150. Normal days are
-// nowhere near this.
-const GLOBAL_FAILURE_LIMIT = 400;
+// 30 per 15 minutes sits an order of magnitude above any legitimate burst this
+// chapter produces. At low tens of logins per day, a normal 15-minute window
+// holds zero or one failure; even the whole chapter logging in at once after an
+// announcement, with a fifth of them mistyping, only reaches about 30.
+//
+// Tripping it on a genuinely busy day costs nothing: correct passwords are never
+// delayed, and the penalty lands only on guesses that were already wrong.
+const GLOBAL_FAILURE_LIMIT = 30;
 const GLOBAL_FAILURE_DELAY_MS = 2000;
 
 // ---- Client IP resolution ----
