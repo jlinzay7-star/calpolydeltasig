@@ -9,9 +9,15 @@
 //   2. From the project root, run:
 //        cd scripts && npm install && cd ..
 //        node scripts/seed-password.js
-//   3. You'll be prompted for the portal password. Type it in (it will be hidden).
+//   3. You'll be prompted for the portal password. Type it in.
 //   4. The script hashes it with bcrypt (cost 12) and stores the hash in Supabase.
 //   5. The plaintext password is NEVER logged, saved, or sent anywhere else.
+//
+// Non-interactive alternative: set PORTAL_PASSWORD in the environment and the
+// prompt is skipped. Needed when running over a pipe or from another script,
+// where readline prompts don't work. Prefer passing it via a file rather than
+// typing it inline, so the password doesn't land in your shell history:
+//        PORTAL_PASSWORD="$(cat portal-password.txt)" node scripts/seed-password.js
 
 const fs = require('fs');
 const path = require('path');
@@ -65,16 +71,30 @@ function prompt(question) {
 (async () => {
   console.log('\n🔐  DSP Kappa Mu — Portal Password Seed\n');
 
-  // Simple prompt (plaintext visible) to avoid readline-stealth complexity
-  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-  const pw1 = await new Promise(r => rl.question('Enter portal password: ', r));
-  const pw2 = await new Promise(r => rl.question('Confirm password:       ', r));
-  rl.close();
+  // PORTAL_PASSWORD skips the prompt so this can run non-interactively.
+  // Confirmation is skipped too: there is nothing to mistype when the value
+  // comes from a file or a variable.
+  let pw1 = process.env.PORTAL_PASSWORD;
+  if (pw1) {
+    console.log('Reading password from the PORTAL_PASSWORD environment variable.');
+  } else {
+    // Simple prompt (plaintext visible) to avoid readline-stealth complexity
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    pw1 = await new Promise(r => rl.question('Enter portal password: ', r));
+    const pw2 = await new Promise(r => rl.question('Confirm password:       ', r));
+    rl.close();
 
-  if (pw1 !== pw2) { console.error('\n❌ Passwords do not match.'); process.exit(1); }
-  // Minimum length is intentionally low — the chapter shares one short password.
-  // Real security is rate-limit (5 attempts / IP / 15 min) + bcrypt cost 12, not length.
-  if (pw1.length < 4) { console.error('\n❌ Use at least 4 characters.'); process.exit(1); }
+    if (pw1 !== pw2) { console.error('\n❌ Passwords do not match.'); process.exit(1); }
+  }
+
+  // The chapter shares one password that gets spoken aloud at meetings, so
+  // length is the only lever that actually makes guessing expensive. A four-word
+  // passphrase clears this comfortably and is still easy to say.
+  const MIN_LENGTH = 16;
+  if (pw1.length < MIN_LENGTH) {
+    console.error(`\n❌ Use at least ${MIN_LENGTH} characters.`);
+    process.exit(1);
+  }
 
   const hash = await bcrypt.hash(pw1, 12);
 

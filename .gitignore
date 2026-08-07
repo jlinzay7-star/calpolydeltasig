@@ -4,6 +4,10 @@
 .env.production
 .env.*.local
 
+# The plaintext chapter portal password, kept locally so it can be read out at
+# a meeting. Only the bcrypt hash ever leaves this machine.
+portal-password.txt
+
 # Local-only
 .DS_Store
 .netlify/
