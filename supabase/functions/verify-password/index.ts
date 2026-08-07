@@ -2,9 +2,10 @@
 // Runs on Deno. Called by the frontend when a brother enters the portal password.
 // Responsibilities:
 //   1. Rate-limit (5 failed attempts per IP per 15 min)
-//   2. Compare submitted password against the bcrypt hash in portal_access
-//   3. Log the attempt (success or failure)
-//   4. On success, return a signed JWT (24-hour expiry) + httpOnly cookie
+//   2. Slow down (do NOT block) once chapter-wide failures spike — see GLOBAL_FAILURE_LIMIT
+//   3. Compare submitted password against the bcrypt hash in portal_access
+//   4. Log the attempt (success or failure) — awaited, never fire-and-forget
+//   5. On success, return a signed JWT (24-hour expiry) + httpOnly cookie
 
 import { serve } from "https://deno.land/std@0.224.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -30,6 +31,66 @@ function corsHeaders(origin: string | null) {
     "Access-Control-Allow-Credentials": "true",
     "Vary": "Origin",
   };
+}
+
+// ---- Chapter-wide failure brake ----
+// The per-IP limit above is defeated by an attacker who rotates source IPs, so
+// we also watch total failures across everyone. This deliberately does NOT block:
+// a hard chapter-wide lockout during rush week would be worse than the attack.
+// It only makes each wrong guess slow, which costs an attacker far more than it
+// costs a brother who fat-fingered the password once.
+//
+// 400 per 15 min is roughly 2.5x the worst legitimate burst we can construct:
+// ~150 members, half of them hitting the portal in the same 15 minutes right
+// after a rush announcement, each mistyping twice, is ~150. Normal days are
+// nowhere near this.
+const GLOBAL_FAILURE_LIMIT = 400;
+const GLOBAL_FAILURE_DELAY_MS = 2000;
+
+// ---- Client IP resolution ----
+// This is the rate-limit key, so it MUST NOT be forgeable by the caller.
+//
+// x-forwarded-for is a chain and each proxy APPENDS its view of the caller, so
+// the entries the caller invented sit at the FRONT and the trustworthy one is
+// added later by infrastructure. Reading [0] — as this function used to — let
+// anyone mint a fresh identity per request and skip the limit entirely.
+//
+// We therefore scan from the END. We also skip private/loopback addresses,
+// because internal hops between the edge and this isolate can append their own
+// RFC1918 addresses; keying on one of those would collapse every brother onto a
+// single bucket and lock out the whole chapter at 5 failures.
+//
+// Net effect: the value returned is the last publicly-routable address in the
+// chain, which is the one the edge observed the connection coming from.
+function isPrivateAddress(ip: string): boolean {
+  if (ip.includes(":")) {
+    // IPv6: loopback, link-local (fe80::/10), unique-local (fc00::/7).
+    const v6 = ip.toLowerCase();
+    return v6 === "::1" || v6.startsWith("fe8") || v6.startsWith("fe9") ||
+      v6.startsWith("fea") || v6.startsWith("feb") ||
+      v6.startsWith("fc") || v6.startsWith("fd");
+  }
+  const o = ip.split(".").map(Number);
+  if (o.length !== 4 || o.some((n) => Number.isNaN(n))) return true; // malformed → don't trust
+  if (o[0] === 10 || o[0] === 127) return true;
+  if (o[0] === 192 && o[1] === 168) return true;
+  if (o[0] === 172 && o[1] >= 16 && o[1] <= 31) return true;
+  if (o[0] === 169 && o[1] === 254) return true;
+  return false;
+}
+
+function clientIp(req: Request): string {
+  const chain = (req.headers.get("x-forwarded-for") || "")
+    .split(",")
+    .map((p) => p.trim())
+    .filter(Boolean);
+  for (let i = chain.length - 1; i >= 0; i--) {
+    if (!isPrivateAddress(chain[i])) return chain[i];
+  }
+  // Fallbacks, only reached if x-forwarded-for is absent or entirely private.
+  const cf = req.headers.get("cf-connecting-ip")?.trim();
+  if (cf) return cf;
+  return chain.length ? chain[chain.length - 1] : "unknown";
 }
 
 async function getJwtKey(): Promise<CryptoKey> {
@@ -70,10 +131,7 @@ serve(async (req) => {
       });
     }
 
-    const ip =
-      req.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
-      req.headers.get("cf-connecting-ip") ||
-      "unknown";
+    const ip = clientIp(req);
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
@@ -95,6 +153,14 @@ serve(async (req) => {
         { status: 429, headers: { ...headers, "content-type": "application/json" } },
       );
     }
+
+    // ---- Chapter-wide brake: slow wrong guesses down, never block ----
+    const { count: globalFailures } = await supabase
+      .from("auth_attempts")
+      .select("id", { count: "exact", head: true })
+      .eq("success", false)
+      .gt("attempted_at", fifteenMinAgo);
+    const underAttack = (globalFailures ?? 0) >= GLOBAL_FAILURE_LIMIT;
 
     // ---- Load stored hash ----
     const { data: access, error: accessErr } = await supabase
@@ -119,10 +185,22 @@ serve(async (req) => {
     // (one comparison per login attempt at cost 12 ≈ 100ms blocking).
     const ok = bcrypt.compareSync(password, access.password_hash);
 
-    // Log attempt (fire-and-forget, non-blocking)
-    supabase.from("auth_attempts").insert({ ip_address: ip, success: ok }).then();
+    // Record the attempt BEFORE responding. This used to be fire-and-forget
+    // (`.insert(...).then()`), which the Edge Runtime is free to discard when it
+    // tears down the isolate after the response — meaning failed attempts were
+    // never recorded and the per-IP limit above never fired for anyone. The
+    // extra round-trip is the price of the limiter actually working.
+    const { error: logErr } = await supabase
+      .from("auth_attempts")
+      .insert({ ip_address: ip, success: ok });
+    if (logErr) console.error("auth_attempts insert failed", logErr);
 
     if (!ok) {
+      // Only wrong guesses pay the brake, so a brother with the right password
+      // still gets in at full speed while an attack is in progress.
+      if (underAttack) {
+        await new Promise((r) => setTimeout(r, GLOBAL_FAILURE_DELAY_MS));
+      }
       return new Response(JSON.stringify({ error: "Incorrect password" }), {
         status: 401,
         headers: { ...headers, "content-type": "application/json" },
