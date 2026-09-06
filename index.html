@@ -47,8 +47,11 @@
     html { scrollbar-width: none; }
 
     .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(207, 181, 59, 0.2); box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+    /* Playfair Display defaults to old-style figures (3, 4, 5, 7, 9 hang below the
+       baseline). Lining figures keep every numeral the same height. Inherited by all. */
+    html { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
     .glass-card { background: #FFFFFF; border: 1px solid rgba(207, 181, 59, 0.12); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-    .gold-text { background: linear-gradient(135deg, #CFB53B, #DBCA6A, #E8D48B, #CFB53B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .gold-text { background: linear-gradient(135deg, #CFB53B, #DBCA6A, #E8D48B, #CFB53B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; padding-bottom: 0.15em; margin-bottom: -0.15em; }
     .gold-gradient { background: linear-gradient(135deg, #CFB53B, #DBCA6A, #B59A1F); }
     .gold-border { border: 1px solid rgba(207, 181, 59, 0.3); }
 
@@ -56,14 +59,23 @@
     .regal-gradient { background: linear-gradient(135deg, #CFB53B 0%, #DBCA6A 35%, #6B3FB8 70%, #4B1D8A 100%); }
     .regal-gradient-horizontal { background: linear-gradient(90deg, #CFB53B 0%, #DBCA6A 35%, #6B3FB8 70%, #4B1D8A 100%); }
     .purple-gradient { background: linear-gradient(135deg, #4B1D8A, #6B3FB8, #2E0D5C); }
-    .purple-text { background: linear-gradient(135deg, #4B1D8A, #6B3FB8, #2E0D5C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .regal-text { background: linear-gradient(135deg, #CFB53B 0%, #DBCA6A 25%, #B59A1F 45%, #6B3FB8 70%, #4B1D8A 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+    .purple-text { background: linear-gradient(135deg, #4B1D8A, #6B3FB8, #2E0D5C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; padding-bottom: 0.15em; margin-bottom: -0.15em; }
+    .regal-text { background: linear-gradient(135deg, #CFB53B 0%, #DBCA6A 25%, #B59A1F 45%, #6B3FB8 70%, #4B1D8A 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; padding-bottom: 0.15em; margin-bottom: -0.15em; }
     .purple-glow { box-shadow: 0 0 40px rgba(75,29,138,0.25), 0 10px 30px rgba(46,13,92,0.15); }
     .purple-text-shadow { text-shadow: 0 0 30px rgba(75,29,138,0.35), 0 2px 0 rgba(46,13,92,0.08); }
     @keyframes pulse-purple { 0%, 100% { box-shadow: 0 0 20px rgba(75,29,138,0.3); } 50% { box-shadow: 0 0 50px rgba(75,29,138,0.6); } }
     .pulse-purple { animation: pulse-purple 2s ease-in-out infinite; }
 
     .card-hover { transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease, border-color 0.4s ease; }
+    /* Awards cards: cursor glow painted by JS, sits under the content */
+    .award-card > .award-glow { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; border-radius: inherit; }
+    .award-card:hover > .award-glow { opacity: 1; }
+    .award-card > :not(.award-glow) { position: relative; }
+    .award-level { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #B59A1F; }
+    /* Hovering an honor lights up the same honor in every other year */
+    .award-row.is-match { background-color: rgba(207, 181, 59, 0.10); }
+    .award-row.is-match .award-check { background-color: #B59A1F; transform: rotate(45deg) scale(1.35); }
+    .award-row.is-match > span { transform: translateX(3px); }
     .card-hover:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.1), 0 0 30px rgba(207,181,59,0.08); border-color: rgba(207,181,59,0.3); }
 
     /* Pillar card interactive effects */
@@ -182,6 +194,7 @@
       -webkit-text-stroke: 0;
       opacity: 0.22;
       transition: opacity 0.6s ease;
+      padding-bottom: 0.15em; margin-bottom: -0.15em;
     }
     .home-col-depth {
       position: absolute;
@@ -312,38 +325,24 @@
     #brothers-chip-strip::-webkit-scrollbar { display: none; }
     .brothers-chip {
       flex-shrink: 0;
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(207, 181, 59, 0.3);
-      font-size: 12px;
-      font-weight: 600;
+      padding: 6px 2px 10px;
+      margin-right: 18px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 500;
       white-space: nowrap;
-      color: #1C1C2E;
-      background: #FFFFFF;
-      transition: all 0.3s ease;
+      color: #6B7280;
       cursor: pointer;
-      letter-spacing: 0.05em;
+      transition: color 0.4s cubic-bezier(0.32, 0.72, 0, 1), border-color 0.4s cubic-bezier(0.32, 0.72, 0, 1);
     }
-    .brothers-chip:hover {
-      border-color: #CFB53B;
-      color: #B59A1F;
-    }
+    .brothers-chip:hover { color: #1C1C2E; }
     .brothers-chip.active {
-      background: linear-gradient(135deg, #CFB53B 0%, #B59A1F 30%, #6B3FB8 75%, #4B1D8A 100%);
-      color: #F5F3EF;
-      border-color: transparent;
-      box-shadow: 0 4px 14px rgba(75,29,138,0.25);
+      color: #1C1C2E;
+      font-weight: 600;
+      border-bottom-color: #CFB53B;
     }
-    /* Chip left-edge color accent — 8-step gold→purple progression */
-    .brothers-chip:nth-of-type(1) { box-shadow: inset 3px 0 0 #CFB53B; }
-    .brothers-chip:nth-of-type(2) { box-shadow: inset 3px 0 0 #B59A1F; }
-    .brothers-chip:nth-of-type(3) { box-shadow: inset 3px 0 0 #A47B3E; }
-    .brothers-chip:nth-of-type(4) { box-shadow: inset 3px 0 0 #8B5E5E; }
-    .brothers-chip:nth-of-type(5) { box-shadow: inset 3px 0 0 #7A4A7E; }
-    .brothers-chip:nth-of-type(6) { box-shadow: inset 3px 0 0 #6B3FB8; }
-    .brothers-chip:nth-of-type(7) { box-shadow: inset 3px 0 0 #4B1D8A; }
-    .brothers-chip:nth-of-type(8) { box-shadow: inset 3px 0 0 #2E0D5C; }
-    .brothers-chip.active:nth-of-type(n) { box-shadow: 0 4px 14px rgba(75,29,138,0.25); }
 
     .brothers-sidebar-item {
       padding: 10px 14px;
@@ -437,6 +436,7 @@
       .marquee-track, .marquee-track-reverse,
       .home-col-wrap, .hero-line, .pulse-gold, .pulse-purple,
       #brothers-chip-strip, .countdown-eyebrow .dot { animation: none !important; }
+      .award-card, .award-card * { transition: none !important; }
     }
 
     /* Custom scrollbar */
@@ -1033,7 +1033,7 @@
         <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">Our Alumni Network</p>
         <h2 class="font-display text-4xl sm:text-5xl font-bold regal-text">Where Our Brothers Are Now</h2>
         <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6 mb-4"></div>
-        <p class="text-dsp-muted max-w-xl mx-auto">From Big Four to Silicon Valley to Disney — our alumni are everywhere.</p>
+        <p class="text-dsp-muted max-w-xl mx-auto">From Big Four to Silicon Valley to Disney, our alumni are everywhere.</p>
       </div>
       <!-- Row 1: scrolls left -->
       <div class="overflow-hidden relative mb-8">
@@ -1356,6 +1356,7 @@
       position: relative;
       z-index: 2;
       transition: opacity 0.6s ease;
+      padding-bottom: 0.15em; margin-bottom: -0.15em;
     }
     .recruit-hero .col-wrap.active .column {
       opacity: 0.7;
@@ -1512,6 +1513,7 @@
       background-clip: text;
       -webkit-text-fill-color: transparent;
       color: transparent;
+      padding-bottom: 0.15em; margin-bottom: -0.15em;
     }
     .recruit-hero .headline em::after {
       content: '';
@@ -1916,6 +1918,7 @@
       -webkit-text-fill-color: transparent;
       color: transparent;
       align-self: center;
+      padding-bottom: 0.15em; margin-bottom: -0.15em;
     }
     .rush-rule { display: none; }
     .rush-day {
@@ -2116,7 +2119,7 @@
         <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">Where Our Alumni Work</p>
         <h2 class="font-display text-3xl sm:text-4xl font-bold regal-text">1,000+ Brothers. Everywhere.</h2>
         <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6 mb-4"></div>
-        <p class="text-dsp-muted max-w-xl mx-auto text-sm">From Big Four to Silicon Valley to Disney — our alumni are the network you'll join.</p>
+        <p class="text-dsp-muted max-w-xl mx-auto text-sm">From Big Four to Silicon Valley to Disney, our alumni are the network you'll join.</p>
       </div>
       <div class="overflow-hidden relative">
         <div class="flex marquee-track" style="width: max-content;">
@@ -2159,7 +2162,7 @@
         <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">Join Us</p>
         <h2 class="font-display text-4xl sm:text-5xl font-bold regal-text">Hear From Our Brothers</h2>
         <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6 mb-4"></div>
-        <p class="text-dsp-muted max-w-xl mx-auto">Don't just take our word for it — hear what our brothers have to say about their Delta Sigma Pi experience.</p>
+        <p class="text-dsp-muted max-w-xl mx-auto">Don't just take our word for it. Hear what our brothers have to say about their Delta Sigma Pi experience.</p>
       </div>
       <!-- Testimonial Storyline -->
       <div class="relative max-w-5xl mx-auto">
@@ -2170,7 +2173,7 @@
         <div class="testimonial-row relative flex flex-col md:flex-row items-center gap-8 mb-16 reveal">
           <div class="md:w-1/2 md:pr-12 md:text-right">
             <svg class="w-8 h-8 text-dsp-gold/30 mb-4 md:ml-auto" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-            <p class="text-dsp-text/90 text-lg leading-relaxed mb-4 font-light italic">"I chose to go to recruitment because coming into college, I wanted to find a sense of professionalism. I can say with my full heart that Delta Sigma Pi has done just that and more — I couldn't imagine my life without it."</p>
+            <p class="text-dsp-text/90 text-lg leading-relaxed mb-4 font-light italic">"I chose to go to recruitment because coming into college, I wanted to find a sense of professionalism. I can say with my full heart that Delta Sigma Pi has done just that and more. I couldn't imagine my life without it."</p>
             <p class="text-dsp-text font-semibold">Maya Thoma</p>
             <p class="text-dsp-gold text-sm">4th Year</p>
           </div>
@@ -2252,7 +2255,7 @@
         <div class="testimonial-row relative flex flex-col md:flex-row-reverse items-center gap-8 reveal">
           <div class="md:w-1/2 md:pl-12 md:text-left">
             <svg class="w-8 h-8 text-dsp-gold/30 mb-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-            <p class="text-dsp-text/90 text-lg leading-relaxed mb-4 font-light italic">"After the first day of recruitment my freshman year, I left knowing that these were the kind of people that I wanted to surround myself with. It was a family of different kinds of people, all motivated and excited about the fraternity — words I still use to describe this group 4 years later."</p>
+            <p class="text-dsp-text/90 text-lg leading-relaxed mb-4 font-light italic">"After the first day of recruitment my freshman year, I left knowing that these were the kind of people that I wanted to surround myself with. It was a family of different kinds of people, all motivated and excited about the fraternity, words I still use to describe this group 4 years later."</p>
             <p class="text-dsp-text font-semibold">Jack Dunaway</p>
             <p class="text-dsp-gold text-sm">Alumni, Former CSVP</p>
           </div>
@@ -2275,12 +2278,12 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-10 reveal">
         <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">Our Members</p>
-        <h2 class="font-display text-4xl sm:text-5xl font-bold" style="background: linear-gradient(135deg, #CFB53B 0%, #DBCA6A 25%, #B59A1F 45%, #6B3FB8 70%, #4B1D8A 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">Collegiate Brothers</h2>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold regal-text">Collegiate Brothers</h2>
         <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6 mb-4"></div>
       </div>
 
       <!-- Mobile chip strip (sticky under 64px navbar) -->
-      <div id="brothers-chip-strip" class="lg:hidden sticky top-16 z-40 bg-dsp-darker/95 backdrop-blur-md -mx-4 px-4 py-3 mb-6 flex overflow-x-auto gap-2 border-b border-dsp-gold/10"></div>
+      <div id="brothers-chip-strip" class="lg:hidden sticky top-16 z-40 bg-dsp-darker/95 backdrop-blur-md -mx-4 px-4 pt-3 mb-6 flex overflow-x-auto border-b border-dsp-gold/10"></div>
 
       <div class="flex gap-8 lg:gap-12 items-start">
         <!-- Desktop sidebar -->
@@ -2310,7 +2313,7 @@
       </div>
 
       <!-- Mobile chip strip (sticky under 64px navbar) -->
-      <div id="leadership-chip-strip" class="lg:hidden sticky top-16 z-40 bg-dsp-darker/95 backdrop-blur-md -mx-4 px-4 py-3 mb-6 flex overflow-x-auto gap-2 border-b border-dsp-gold/10"></div>
+      <div id="leadership-chip-strip" class="lg:hidden sticky top-16 z-40 bg-dsp-darker/95 backdrop-blur-md -mx-4 px-4 pt-3 mb-6 flex overflow-x-auto border-b border-dsp-gold/10"></div>
 
       <div class="flex gap-8 lg:gap-12 items-start">
         <!-- Desktop sidebar -->
@@ -2336,65 +2339,117 @@
         <h2 class="font-display text-4xl sm:text-5xl font-bold regal-text">Chapter Awards</h2>
         <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6"></div>
       </div>
-      <!-- Awards Timeline -->
-      <div class="max-w-3xl mx-auto mb-20">
-        <div class="space-y-8 relative before:absolute before:left-4 lg:before:left-1/2 before:top-0 before:bottom-0 before:w-0.5 before:bg-gradient-to-b before:from-dsp-gold/30 before:via-dsp-purple/25 before:to-dsp-purple/40">
-          <div class="flex gap-6 items-start lg:flex-row-reverse lg:gap-12 reveal">
-            <div class="w-8 h-8 rounded-full gold-gradient flex items-center justify-center shrink-0 timeline-dot relative z-10 shadow-lg lg:order-1">
-              <span class="text-[9px] font-bold text-[#1C1C2E]">24</span>
-            </div>
-            <div class="lg:text-right lg:flex-1">
-              <p class="text-dsp-gold font-semibold mb-2">2023–2024</p>
-              <div class="flex flex-wrap gap-2 lg:justify-end">
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-gold/10 text-dsp-gold border border-dsp-gold/20">Accredited Chapter</span>
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-gold/10 text-dsp-gold border border-dsp-gold/20">R. Nelson Mitchell Outstanding Collegiate Chapter</span>
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-gold/10 text-dsp-gold border border-dsp-gold/20">Most Improved</span>
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-gold/10 text-dsp-gold border border-dsp-gold/20">Outstanding Scholastic Development</span>
+      <!-- Chapter awards by year -->
+      <div class="max-w-6xl mx-auto mb-28">
+        <div class="grid md:grid-cols-3 gap-5 stagger-cards">
+          <div class="award-card group glass-card relative overflow-hidden rounded-2xl card-hover md:col-span-3">
+            <div class="award-glow"></div>
+            <div class="grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+              <div class="p-7 sm:p-9 md:border-r border-dsp-gold/15">
+                <p class="award-level">National</p>
+                <h3 class="font-display text-[2.5rem] sm:text-5xl font-bold tracking-tight leading-none text-dsp-text mt-3">2023-2024</h3>
+                <div class="mt-5 mb-6"><div class="h-0.5 w-full origin-left scale-x-[0.12] regal-gradient-horizontal transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-x-100"></div></div>
+                <p class="text-dsp-text/80 leading-relaxed max-w-md">Kappa Mu received the R. Nelson Mitchell Award as the fraternity's outstanding collegiate chapter, the highest honor a Delta Sigma Pi chapter can earn.</p>
+                <!-- Photo slot: drop an image of the chapter accepting the award here, e.g.
+                     <img src="images/gcc-2024.jpg" alt="Kappa Mu brothers accepting the R. Nelson Mitchell Award" class="mt-8 rounded-xl w-full aspect-[4/3] object-cover"> -->
+              </div>
+              <div class="p-7 sm:p-9 flex items-center">
+                <ul class="stagger-rows grid sm:grid-cols-2 gap-x-8 gap-y-1 w-full">
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="R. Nelson Mitchell Outstanding Collegiate Chapter">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">R. Nelson Mitchell Outstanding Collegiate Chapter</span>
+                </li>
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Accredited Chapter">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Accredited Chapter</span>
+                </li>
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Most Improved">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Most Improved</span>
+                </li>
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Scholastic Development">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Scholastic Development</span>
+                </li>
+                </ul>
               </div>
             </div>
           </div>
-          <div class="flex gap-6 items-start lg:gap-12 reveal">
-            <div class="w-8 h-8 rounded-full gold-gradient flex items-center justify-center shrink-0 timeline-dot relative z-10 shadow-lg">
-              <span class="text-[9px] font-bold text-[#1C1C2E]">23</span>
-            </div>
-            <div class="lg:flex-1">
-              <p class="text-dsp-purple font-semibold mb-2">2022–2023</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-purple/10 text-dsp-purple border border-dsp-purple/25">Accredited Chapter</span>
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-purple/10 text-dsp-purple border border-dsp-purple/25">Most Improved</span>
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-purple/10 text-dsp-purple border border-dsp-purple/25">Outstanding Alumni Relations</span>
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-purple/10 text-dsp-purple border border-dsp-purple/25">Outstanding Scholastic Development</span>
-              </div>
-            </div>
+          <div class="award-card group glass-card relative overflow-hidden rounded-2xl p-7 sm:p-8 card-hover flex flex-col">
+            <div class="award-glow"></div>
+            <h3 class="font-display text-4xl font-bold tracking-tight leading-none text-dsp-text">2022-2023</h3>
+            <div class="mt-5 mb-6"><div class="h-0.5 w-full origin-left scale-x-[0.12] bg-dsp-gold transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-x-100"></div></div>
+            <ul class="stagger-rows space-y-1">
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Accredited Chapter">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Accredited Chapter</span>
+                </li>
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Most Improved">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Most Improved</span>
+                </li>
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Alumni Relations">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Alumni Relations</span>
+                </li>
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Scholastic Development">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Scholastic Development</span>
+                </li>
+            </ul>
+            <p class="award-level mt-auto pt-6 border-t border-dsp-gold/15">National awards</p>
           </div>
-          <div class="flex gap-6 items-start lg:flex-row-reverse lg:gap-12 reveal">
-            <div class="w-8 h-8 rounded-full gold-gradient flex items-center justify-center shrink-0 timeline-dot relative z-10 shadow-lg lg:order-1">
-              <span class="text-[9px] font-bold text-[#1C1C2E]">22</span>
-            </div>
-            <div class="lg:text-right lg:flex-1">
-              <p class="text-dsp-gold font-semibold mb-2">2021–2022</p>
-              <div class="flex flex-wrap gap-2 lg:justify-end">
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-gold/10 text-dsp-gold border border-dsp-gold/20">Accredited Chapter</span>
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-gold/10 text-dsp-gold border border-dsp-gold/20">Outstanding Service</span>
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-gold/10 text-dsp-gold border border-dsp-gold/20">Outstanding Professional Activities</span>
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-gold/10 text-dsp-gold border border-dsp-gold/20">Outstanding Scholastic Development</span>
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-gold/10 text-dsp-gold border border-dsp-gold/20">Outstanding Alumni Relations</span>
-              </div>
-            </div>
+          <div class="award-card group glass-card relative overflow-hidden rounded-2xl p-7 sm:p-8 card-hover flex flex-col">
+            <div class="award-glow"></div>
+            <h3 class="font-display text-4xl font-bold tracking-tight leading-none text-dsp-text">2021-2022</h3>
+            <div class="mt-5 mb-6"><div class="h-0.5 w-full origin-left scale-x-[0.12] bg-dsp-gold transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-x-100"></div></div>
+            <ul class="stagger-rows space-y-1">
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Accredited Chapter">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Accredited Chapter</span>
+                </li>
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Service">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Service</span>
+                </li>
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Professional Activities">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Professional Activities</span>
+                </li>
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Scholastic Development">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Scholastic Development</span>
+                </li>
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Alumni Relations">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Alumni Relations</span>
+                </li>
+            </ul>
+            <p class="award-level mt-auto pt-6 border-t border-dsp-gold/15">National awards</p>
           </div>
-          <div class="flex gap-6 items-start lg:gap-12 reveal">
-            <div class="w-8 h-8 rounded-full gold-gradient flex items-center justify-center shrink-0 timeline-dot relative z-10 shadow-lg">
-              <span class="text-[9px] font-bold text-[#1C1C2E]">18</span>
-            </div>
-            <div class="lg:flex-1">
-              <p class="text-dsp-purple font-semibold mb-2">2017–2018</p>
-              <div class="flex flex-wrap gap-2">
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-purple/10 text-dsp-purple border border-dsp-purple/25">Chapter of Excellence</span>
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-purple/10 text-dsp-purple border border-dsp-purple/25">Outstanding Collegiate Chapter (Region)</span>
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-purple/10 text-dsp-purple border border-dsp-purple/25">Outstanding Service (Region)</span>
-                <span class="text-xs px-3 py-1 rounded-full bg-dsp-purple/10 text-dsp-purple border border-dsp-purple/25">Outstanding Professional Activities (Region)</span>
-              </div>
-            </div>
+          <div class="award-card group glass-card relative overflow-hidden rounded-2xl p-7 sm:p-8 card-hover flex flex-col">
+            <div class="award-glow"></div>
+            <h3 class="font-display text-4xl font-bold tracking-tight leading-none text-dsp-text">2017-2018</h3>
+            <div class="mt-5 mb-6"><div class="h-0.5 w-full origin-left scale-x-[0.12] bg-dsp-gold transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-x-100"></div></div>
+            <ul class="stagger-rows space-y-1">
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Chapter of Excellence">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Chapter of Excellence</span>
+                </li>
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Collegiate Chapter (Region)">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Collegiate Chapter (Region)</span>
+                </li>
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Service (Region)">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Service (Region)</span>
+                </li>
+                <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Professional Activities (Region)">
+                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Professional Activities (Region)</span>
+                </li>
+            </ul>
+            <p class="award-level mt-auto pt-6 border-t border-dsp-gold/15">Regional awards</p>
           </div>
         </div>
       </div>
@@ -2472,7 +2527,7 @@
         <!-- Left: Text -->
         <div class="reveal">
           <p class="text-dsp-gold tracking-[0.2em] uppercase text-sm mb-3">Our Network</p>
-          <h3 class="font-display text-3xl sm:text-4xl font-bold mb-6" style="background: linear-gradient(135deg, #CFB53B 0%, #DBCA6A 25%, #B59A1F 45%, #6B3FB8 70%, #4B1D8A 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">1,000+ Alumni Strong</h3>
+          <h3 class="font-display text-3xl sm:text-4xl font-bold mb-6 regal-text">1,000+ Alumni Strong</h3>
           <div class="space-y-4 text-dsp-text/80 leading-relaxed">
             <p>The Kappa Mu chapter of Delta Sigma Pi is fortunate to have an expansive network of over 1,000 alumni brothers. Our alumni have gone on to be successful in many industries and roles, and can be found at a wide range of companies.</p>
             <p>Collegiate brothers have the unique ability to network and make connections with Kappa Mu alumni, with many leading to internship and post-graduation job opportunities.</p>
@@ -2506,7 +2561,7 @@
       <div class="mb-20">
         <div class="text-center mb-12 reveal">
           <p class="text-dsp-gold tracking-[0.2em] uppercase text-sm mb-3">Benefits</p>
-          <h3 class="font-display text-3xl sm:text-4xl font-bold" style="background: linear-gradient(135deg, #CFB53B 0%, #DBCA6A 25%, #B59A1F 45%, #6B3FB8 70%, #4B1D8A 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">Why It Lasts a Lifetime</h3>
+          <h3 class="font-display text-3xl sm:text-4xl font-bold regal-text">Why It Lasts a Lifetime</h3>
           <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6"></div>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger-cards">
@@ -2541,7 +2596,7 @@
       <div class="mb-20">
         <div class="text-center mb-12 reveal">
           <p class="text-dsp-gold tracking-[0.2em] uppercase text-sm mb-3">Through The Years</p>
-          <h3 class="font-display text-3xl sm:text-4xl font-bold" style="background: linear-gradient(135deg, #CFB53B 0%, #DBCA6A 25%, #B59A1F 45%, #6B3FB8 70%, #4B1D8A 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">Brotherhood Beyond Graduation</h3>
+          <h3 class="font-display text-3xl sm:text-4xl font-bold regal-text">Brotherhood Beyond Graduation</h3>
           <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6"></div>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 reveal">
@@ -2752,7 +2807,7 @@
         </div>
       </div>
       <div class="border-t border-dsp-gold/10 pt-8 text-center">
-        <p class="text-[#9CA3AF] text-sm">&copy; <span id="footer-year">2026</span> Delta Sigma Pi &mdash; Kappa Mu Chapter. All rights reserved.</p>
+        <p class="text-[#9CA3AF] text-sm">&copy; <span id="footer-year">2026</span> Delta Sigma Pi, Kappa Mu Chapter. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -2869,13 +2924,6 @@ const BROTHER_AWARDS = [
   { name: 'Golden Rose Society', desc: 'Highest Involvement & Attendance', current: 'Jenna Onestinghel', photo: 'images/IMG_2677-500w.jpg', past: 'Charlie Boarman' },
   { name: "President's Award", desc: 'Hardwork and Dedication to the Chapter', current: 'Carelle Enrique', photo: 'images/90E8042F-52DF-484C-9705-DBD3FFDE890D-23561-00000371BD8810D3-500w.jpg', past: 'Olivia Hernandez' }
 ];
-
-const FAMILY_COLORS = {
-  'Royal':     { bg: 'bg-dsp-gold/10',   text: 'text-dsp-gold',   border: 'border-dsp-gold/20' },
-  'Wanke':     { bg: 'bg-dsp-gold/10',   text: 'text-dsp-gold',   border: 'border-dsp-gold/20' },
-  'DiGiorgio': { bg: 'bg-dsp-gold/10',   text: 'text-dsp-gold',   border: 'border-dsp-gold/20' },
-  'Barnhardt': { bg: 'bg-dsp-gold/10',   text: 'text-dsp-gold',   border: 'border-dsp-gold/20' }
-};
 
 const GALLERY_IMAGES = [
   'images/chapter-01.jpg','images/chapter-02.jpeg','images/chapter-03.jpeg','images/chapter-04.jpg',
@@ -3243,6 +3291,16 @@ function triggerPageAnimations(pageName) {
     );
   });
 
+  // Animate list rows inside cards (awards page)
+  page.querySelectorAll('.stagger-rows').forEach(list => {
+    const rows = list.children;
+    if (!rows.length) return;
+    gsap.fromTo(rows,
+      { y: 10, opacity: 0 },
+      { y: 0, opacity: 1, stagger: 0.05, duration: 0.45, ease: 'power2.out', delay: 0.5 }
+    );
+  });
+
   // Animate stagger-cards
   page.querySelectorAll('.stagger-cards').forEach(container => {
     const cards = container.children;
@@ -3448,12 +3506,12 @@ initGalleryMarquee({
 
 // ==================== BROTHERS — CONTINUOUS SCROLL ====================
 const CLASS_ORDER = [
-  { key: 'gamma-rho', label: '\u0393\u03A1 — Gamma Rho', season: "Fall '23" },
-  { key: 'gamma-sigma', label: '\u0393\u03A3 — Gamma Sigma', season: "Winter '24" },
-  { key: 'gamma-tau', label: '\u0393\u03A4 — Gamma Tau', season: "Fall '24" },
-  { key: 'gamma-upsilon', label: '\u0393\u03A5 — Gamma Upsilon', season: "Winter '25" },
-  { key: 'gamma-phi', label: '\u0393\u03A6 — Gamma Phi', season: "Fall '25" },
-  { key: 'gamma-chi', label: '\u0393\u03A7 — Gamma Chi', season: "Winter '26" }
+  { key: 'gamma-rho', label: '\u0393\u03A1 Gamma Rho', season: "Fall '23" },
+  { key: 'gamma-sigma', label: '\u0393\u03A3 Gamma Sigma', season: "Winter '24" },
+  { key: 'gamma-tau', label: '\u0393\u03A4 Gamma Tau', season: "Fall '24" },
+  { key: 'gamma-upsilon', label: '\u0393\u03A5 Gamma Upsilon', season: "Winter '25" },
+  { key: 'gamma-phi', label: '\u0393\u03A6 Gamma Phi', season: "Fall '25" },
+  { key: 'gamma-chi', label: '\u0393\u03A7 Gamma Chi', season: "Winter '26" }
 ];
 
 function getInitials(name) {
@@ -3478,7 +3536,7 @@ function renderAllBrothers() {
       : 'from-[#4B1D8A]/25 to-transparent';
     header.innerHTML = `
       <div>
-        <h3 class="font-display text-xl sm:text-2xl text-dsp-text font-semibold">${cls.label}</h3>
+        <h3 class="font-display text-xl sm:text-2xl text-dsp-text font-semibold"><span class="text-dsp-gold mr-2">${cls.label.split(' ')[0]}</span>${cls.label.split(' ').slice(1).join(' ')}</h3>
         <p class="text-dsp-muted text-xs mt-1">${cls.season}</p>
       </div>
       <div class="flex-1 h-px bg-gradient-to-r ${dividerCls}"></div>
@@ -3486,7 +3544,6 @@ function renderAllBrothers() {
     container.appendChild(header);
 
     brothers.forEach((b) => {
-      const fc = FAMILY_COLORS[b.family] || { bg: 'bg-gray-500/15', text: 'text-gray-300', border: 'border-gray-500/25' };
       const card = document.createElement('div');
       card.dataset.classKey = cls.key;
       card.className = 'brother-card glass-card rounded-xl overflow-hidden' + (b.linkedin ? ' cursor-pointer' : ' cursor-default');
@@ -3511,9 +3568,7 @@ function renderAllBrothers() {
             ${linkedinIcon}
           </div>
           ${b.major ? `<p class="text-dsp-muted text-xs mb-2">${b.major}</p>` : ''}
-          ${b.family ? `<div class="flex flex-wrap gap-1.5 mb-2">
-            <span class="text-[10px] px-2 py-0.5 rounded-full ${fc.bg} ${fc.text} border ${fc.border}">${b.family}</span>
-          </div>` : ''}
+          ${b.family ? `<p class="text-dsp-muted text-xs"><span class="text-dsp-gold/60">Family:</span> ${b.family}</p>` : ''}
           ${b.big ? `<p class="text-dsp-muted text-xs"><span class="text-dsp-gold/60">Big:</span> ${b.big}</p>` : ''}
           ${b.hometown ? `<p class="text-dsp-muted text-xs"><span class="text-dsp-gold/60">From:</span> ${b.hometown}</p>` : ''}
         </div>
@@ -3576,8 +3631,8 @@ function renderAllBrothers() {
   // Build sidebar items + chip pills
   CLASS_ORDER.forEach((cls) => {
     const brothers = BROTHERS[cls.key] || [];
-    const greekPart = cls.label.split(' — ')[0] || '';
-    const namePart = cls.label.split(' — ')[1] || cls.label;
+    const [greekPart, ...nameParts] = cls.label.split(' ');
+    const namePart = nameParts.join(' ') || cls.label;
 
     // Desktop sidebar item
     if (sidebar) {
@@ -4225,6 +4280,25 @@ function lockPortal() {
     try { sessionStorage.removeItem(PORTAL_TOKEN_KEY); } catch (e) {}
   }
 })();
+
+// ==================== AWARDS CARD GLOW ====================
+// Same cursor-following gold glow the brother cards use, minus the tilt so it
+// doesn't fight the CSS lift on .card-hover.
+document.querySelectorAll('.award-card').forEach(card => {
+  const glow = card.querySelector('.award-glow');
+  if (!glow) return;
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    glow.style.background = `radial-gradient(520px circle at ${e.clientX - rect.left}px ${e.clientY - rect.top}px, rgba(207,181,59,0.10), transparent 60%)`;
+  });
+});
+
+// Repeat wins: hovering an honor highlights the same honor across years.
+document.querySelectorAll('.award-row[data-award]').forEach(row => {
+  const peers = () => document.querySelectorAll(`.award-row[data-award="${row.dataset.award}"]`);
+  row.addEventListener('mouseenter', () => peers().forEach(r => r.classList.add('is-match')));
+  row.addEventListener('mouseleave', () => peers().forEach(r => r.classList.remove('is-match')));
+});
 
 // ==================== INIT PAGE FROM HASH ====================
 // Anything we don't recognize (stale bookmark, mistyped fragment, a link to a
