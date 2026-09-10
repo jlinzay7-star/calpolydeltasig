@@ -10,9 +10,11 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -115,8 +117,25 @@
     .logo-grayscale:hover { opacity: 1; transform: scale(1.12); filter: drop-shadow(0 4px 12px rgba(207,181,59,0.3)); }
 
     /* Loading */
-    #loading-overlay { transition: opacity 0.6s ease, visibility 0.6s ease; }
-    #loading-overlay.hidden { opacity: 0; visibility: hidden; }
+    /* --intro / --exit are set from the JS constants. --t / --xd stay 0 in production (used only for stills). */
+    #loading-overlay{--intro:500ms;--exit:200ms;--t:0ms;--xd:0ms;position:fixed;inset:0;z-index:60;overflow:hidden;background:#F5F3EF;font-family:'Playfair Display',Georgia,serif;color:#1C1C2E;will-change:transform}
+    #loading-overlay .lo-gold{background:linear-gradient(100deg,#B59A1F 0%,#CFB53B 35%,#DBCA6A 50%,#CFB53B 65%,#B59A1F 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+    #loading-overlay .lo-rule{width:56px;height:2px;margin-top:18px;background:linear-gradient(90deg,#B59A1F,#DBCA6A,#B59A1F);transform-origin:50% 50%;animation:dsp-rule calc(var(--intro)*.4) calc(var(--intro)*.6 - var(--t)) cubic-bezier(.16,1,.3,1) both}
+    #loading-overlay .lo-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;will-change:transform,opacity}
+    #loading-overlay .lo-crest{width:128px;height:128px;object-fit:contain;margin-bottom:28px;will-change:transform,opacity;animation:dsp-crest calc(var(--intro)*.55) calc(0ms - var(--t)) cubic-bezier(.16,1,.3,1) both}
+    #loading-overlay .lo-title{position:relative;margin:0;font-size:40px;font-weight:600;letter-spacing:.02em;line-height:1.1;will-change:transform,opacity;animation:dsp-rise calc(var(--intro)*.6) calc(var(--intro)*.15 - var(--t)) cubic-bezier(.16,1,.3,1) both}
+    #loading-overlay .lo-sheen{position:absolute;inset:0;color:transparent;background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 62%) 150% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:dsp-sheen calc(var(--intro)*.6) calc(var(--intro)*.4 - var(--t)) cubic-bezier(.4,0,.2,1) both}
+    #loading-overlay .lo-sub{color:#6B7280;margin:14px 0 0;font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;will-change:transform,opacity;animation:dsp-rise calc(var(--intro)*.45) calc(var(--intro)*.5 - var(--t)) cubic-bezier(.16,1,.3,1) both}
+    @keyframes dsp-crest{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:none}}
+    @keyframes dsp-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+    @keyframes dsp-sheen{from{background-position:150% 0}to{background-position:-50% 0}}
+    @media (prefers-reduced-motion:reduce){#loading-overlay *{animation:none!important}#loading-overlay .lo-sheen{display:none}}
+    @keyframes dsp-rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    /* exit: the sheet lifts; the crest lags behind it, pulling back toward the navbar */
+    #loading-overlay.is-exiting{animation:dsp-curtain var(--exit) var(--xd) cubic-bezier(.7,0,.3,1) both}
+    #loading-overlay.is-exiting .lo-content{animation:dsp-pull var(--exit) var(--xd) cubic-bezier(.7,0,.3,1) both}
+    @keyframes dsp-curtain{to{transform:translateY(-100%)}}
+    @keyframes dsp-pull{to{opacity:0;transform:translateY(30%) scale(.7)}}
     @keyframes pulse-gold { 0%, 100% { box-shadow: 0 0 20px rgba(207,181,59,0.3); } 50% { box-shadow: 0 0 50px rgba(207,181,59,0.6); } }
     .pulse-gold { animation: pulse-gold 2s ease-in-out infinite; }
 
@@ -602,11 +621,37 @@
 <body>
 
   <!-- Loading Overlay -->
-  <div id="loading-overlay" class="fixed inset-0 z-[60] bg-[#F5F3EF] flex flex-col items-center justify-center">
-    <img src="images/WebsiteLogo-300w.png" alt="DSP Logo" class="w-24 h-24 object-contain pulse-gold rounded-full mb-6">
-    <h2 class="font-display text-2xl gold-text">Delta Sigma Pi</h2>
-    <p class="text-dsp-muted text-sm mt-2 tracking-widest uppercase">Kappa Mu Chapter</p>
+  <div id="loading-overlay" aria-hidden="true">
+    <div class="lo-content">
+      <img class="lo-crest" src="images/dsp-crest-transparent.png" alt="">
+      <h2 class="lo-title"><span class="lo-gold">Delta Sigma Pi</span><span class="lo-sheen" aria-hidden="true">Delta Sigma Pi</span></h2>
+      <div class="lo-rule"></div>
+      <p class="lo-sub">Kappa Mu Chapter</p>
+    </div>
   </div>
+  <!-- Inline on purpose: the 500 ms intro clock starts at first paint, not when the deferred bundle runs. -->
+  <script>
+  (function () {
+    var INTRO_MS = 500, EXIT_MS = 200, FAILSAFE_MS = 2500;
+    var el = document.getElementById('loading-overlay');
+    if (!el) return;
+    el.style.setProperty('--intro', INTRO_MS + 'ms');
+    el.style.setProperty('--exit', EXIT_MS + 'ms');
+    var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var introDone = false, loaded = document.readyState === 'complete', gone = false;
+    function remove() { if (gone) return; gone = true; el.remove(); }
+    function exit() {
+      if (gone || el.classList.contains('is-exiting')) return;
+      if (reduced) return remove();            // reduced motion: crest holds INTRO_MS, then a hard cut
+      el.classList.add('is-exiting');
+      setTimeout(remove, EXIT_MS + 50);        // small buffer past the exit keyframes
+    }
+    function tryExit() { if (introDone && loaded) exit(); }   // whichever happens last wins
+    setTimeout(function () { introDone = true; tryExit(); }, INTRO_MS);
+    window.addEventListener('load', function () { loaded = true; tryExit(); }, { once: true });
+    setTimeout(remove, FAILSAFE_MS);           // hard failsafe: the site is never blocked
+  })();
+  </script>
 
   <!-- Navigation -->
   <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
@@ -2993,13 +3038,6 @@ const PLEDGE_CLASS_PHOTOS = [
   { name: 'Alpha Nu', photo: 'images/pc-alpha-nu.jpg' },
   { name: 'Alpha Mu', photo: 'images/pc-alpha-mu.jpg' }
 ];
-
-// ==================== LOADING ====================
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    document.getElementById('loading-overlay').classList.add('hidden');
-  }, 300);
-});
 
 // ==================== NAVBAR ====================
 const navbar = document.getElementById('navbar');
