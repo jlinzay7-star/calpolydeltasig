@@ -48,73 +48,45 @@
     ::-webkit-scrollbar { width: 0px; background: transparent; }
     html { scrollbar-width: none; }
 
-    .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(207, 181, 59, 0.2); box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+    .glass { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(28,28,46,0.08); }
     /* Playfair Display defaults to old-style figures (3, 4, 5, 7, 9 hang below the
        baseline). Lining figures keep every numeral the same height. Inherited by all. */
     html { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
-    .glass-card { background: #FFFFFF; border: 1px solid rgba(207, 181, 59, 0.12); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-    .gold-text { background: linear-gradient(135deg, #CFB53B, #DBCA6A, #E8D48B, #CFB53B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; padding-bottom: 0.15em; margin-bottom: -0.15em; }
-    .gold-gradient { background: linear-gradient(135deg, #CFB53B, #DBCA6A, #B59A1F); }
-    .gold-border { border: 1px solid rgba(207, 181, 59, 0.3); }
+    .glass-card { background: #FFFFFF; border: 1px solid rgba(28,28,46,0.08); box-shadow: 0 1px 2px rgba(28,28,46,0.04); }
+    .gold-text { color: #8B7500; }
+    .gold-gradient { background: #CFB53B; }
+    .gold-border { border: 1px solid rgba(28,28,46,0.08); }
 
     /* Royal purple — DSP's other official color */
-    .regal-gradient { background: linear-gradient(135deg, #CFB53B 0%, #DBCA6A 35%, #6B3FB8 70%, #4B1D8A 100%); }
-    .regal-gradient-horizontal { background: linear-gradient(90deg, #CFB53B 0%, #DBCA6A 35%, #6B3FB8 70%, #4B1D8A 100%); }
-    .purple-gradient { background: linear-gradient(135deg, #4B1D8A, #6B3FB8, #2E0D5C); }
-    .purple-text { background: linear-gradient(135deg, #4B1D8A, #6B3FB8, #2E0D5C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; padding-bottom: 0.15em; margin-bottom: -0.15em; }
-    .regal-text { background: linear-gradient(135deg, #CFB53B 0%, #DBCA6A 25%, #B59A1F 45%, #6B3FB8 70%, #4B1D8A 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; padding-bottom: 0.15em; margin-bottom: -0.15em; }
-    .purple-glow { box-shadow: 0 0 40px rgba(75,29,138,0.25), 0 10px 30px rgba(46,13,92,0.15); }
-    .purple-text-shadow { text-shadow: 0 0 30px rgba(75,29,138,0.35), 0 2px 0 rgba(46,13,92,0.08); }
+    .regal-gradient { background: #CFB53B; }
+    .purple-text { color: #4B1D8A; }
+    .regal-text { color: #1C1C2E; }
     @keyframes pulse-purple { 0%, 100% { box-shadow: 0 0 20px rgba(75,29,138,0.3); } 50% { box-shadow: 0 0 50px rgba(75,29,138,0.6); } }
-    .pulse-purple { animation: pulse-purple 2s ease-in-out infinite; }
+    .pulse-purple { }
 
-    .card-hover { transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease, border-color 0.4s ease; }
+    .card-hover { transition: box-shadow 0.2s ease, border-color 0.2s ease; }
     /* Awards cards: cursor glow painted by JS, sits under the content */
-    .award-card > .award-glow { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; border-radius: inherit; }
-    .award-card:hover > .award-glow { opacity: 1; }
+    .award-card > .award-glow { display: none; }
     .award-card > :not(.award-glow) { position: relative; }
-    .award-level { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #B59A1F; }
+    .award-level { font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: #8B7500; }
     /* Hovering an honor lights up the same honor in every other year */
     .award-row.is-match { background-color: rgba(207, 181, 59, 0.10); }
-    .award-row.is-match .award-check { background-color: #B59A1F; transform: rotate(45deg) scale(1.35); }
-    .award-row.is-match > span { transform: translateX(3px); }
-    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0,0,0,0.1), 0 0 30px rgba(207,181,59,0.08); border-color: rgba(207,181,59,0.3); }
+    .award-row.is-match .award-check { background-color: #8B7500; }
+    .card-hover:hover { box-shadow: 0 4px 16px rgba(28,28,46,0.06); border-color: rgba(28,28,46,0.14); }
 
-    /* Pillar card interactive effects */
-    .pillar-card { position: relative; transform-style: preserve-3d; will-change: transform; transition: transform 0.15s ease-out, box-shadow 0.5s ease, border-color 0.4s ease; overflow: hidden; cursor: default; }
-    .pillar-card:hover { box-shadow: 0 30px 60px rgba(0,0,0,0.12), 0 0 40px rgba(207,181,59,0.15); border-color: rgba(207,181,59,0.4); }
-    .pillar-card .pillar-glow { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; border-radius: inherit; }
-    .pillar-card:hover .pillar-glow { opacity: 1; }
-    .pillar-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(207,181,59,0.08) 45%, rgba(207,181,59,0.18) 50%, rgba(207,181,59,0.08) 55%, transparent 60%); transform: translateX(-100%); pointer-events: none; z-index: 6; border-radius: inherit; }
-    .pillar-card:hover::after { transform: translateX(100%); transition: transform 0.8s ease; }
-    .pillar-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(75,29,138,0.08) 45%, rgba(75,29,138,0.16) 50%, rgba(75,29,138,0.08) 55%, transparent 60%); transform: translateX(-100%); pointer-events: none; z-index: 6; border-radius: inherit; }
-    .pillar-card:hover::before { transform: translateX(100%); transition: transform 0.8s ease 0.2s; }
-    .pillar-card .pillar-img { transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
-    .pillar-card:hover .pillar-img { transform: scale(1.1); }
-    .pillar-card .pillar-icon { transition: transform 0.4s ease, box-shadow 0.4s ease; }
-    .pillar-card:hover .pillar-icon { transform: scale(1.15); box-shadow: 0 0 25px rgba(207,181,59,0.5), 0 8px 25px rgba(0,0,0,0.15); }
+    /* Pillar card: flat surface, hover is a border and shadow step */
+    .pillar-card { position: relative; transition: box-shadow 0.2s ease, border-color 0.2s ease; overflow: hidden; cursor: default; }
+    .pillar-card:hover { box-shadow: 0 4px 16px rgba(28,28,46,0.06); border-color: rgba(28,28,46,0.14); }
+    .pillar-card .pillar-glow { display: none; }
     .pillar-card .pillar-title { position: relative; display: inline-block; }
-    .pillar-card .pillar-title::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #CFB53B, #E8D48B); transition: width 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
-    .pillar-card:hover .pillar-title::after { width: 100%; }
-    .pillar-card .pillar-desc { transition: color 0.4s ease; }
-    .pillar-card:hover .pillar-desc { color: #555; }
+    /* Brother card: flat surface, hover is a border and shadow step */
+    .brother-card { position: relative; transition: box-shadow 0.2s ease, border-color 0.2s ease; overflow: hidden; }
+    .brother-card:hover { box-shadow: 0 4px 16px rgba(28,28,46,0.06); border-color: rgba(28,28,46,0.14); }
+    .brother-card .brother-photo { object-position: center 25%; }
+    .brother-card .card-glow { display: none; }
 
-    /* Brother card interactive effects */
-    .brother-card { position: relative; transform-style: preserve-3d; will-change: transform; transition: transform 0.15s ease-out, box-shadow 0.4s ease, border-color 0.4s ease; overflow: hidden; }
-    .brother-card .brother-photo { transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); object-position: center 25%; }
-    .brother-card:hover .brother-photo { transform: scale(1.08); }
-    .brother-card::after {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(105deg, transparent 40%, rgba(207,181,59,0.06) 45%, rgba(207,181,59,0.12) 50%, rgba(207,181,59,0.06) 55%, transparent 60%);
-      transform: translateX(-100%); transition: transform 0.7s ease;
-      pointer-events: none; z-index: 10; border-radius: inherit;
-    }
-    .brother-card:hover::after { transform: translateX(100%); }
-    .brother-card .card-glow { position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 5; border-radius: inherit; }
-    .brother-card:hover .card-glow { opacity: 1; }
-
-    .logo-grayscale { opacity: 0.7; transition: all 0.4s ease; }
-    .logo-grayscale:hover { opacity: 1; transform: scale(1.12); filter: drop-shadow(0 4px 12px rgba(207,181,59,0.3)); }
+    .logo-grayscale { opacity: 0.7; transition: opacity 0.2s ease; }
+    .logo-grayscale:hover { opacity: 1; }
 
     /* Loading */
     /* --intro / --exit are set from the JS constants. --t / --xd stay 0 in production (used only for stills). */
@@ -137,7 +109,7 @@
     @keyframes dsp-curtain{to{transform:translateY(-100%)}}
     @keyframes dsp-pull{to{opacity:0;transform:translateY(30%) scale(.7)}}
     @keyframes pulse-gold { 0%, 100% { box-shadow: 0 0 20px rgba(207,181,59,0.3); } 50% { box-shadow: 0 0 50px rgba(207,181,59,0.6); } }
-    .pulse-gold { animation: pulse-gold 2s ease-in-out infinite; }
+    .pulse-gold { }
 
     /* ============ HOME HERO 3D GREEK LETTERS ============ */
     #home.home-hero {
@@ -313,8 +285,8 @@
     .carousel-slide { transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.5s ease; }
 
     /* Timeline */
-    .timeline-dot { transition: all 0.4s ease; }
-    .timeline-dot.active { background: #CFB53B; box-shadow: 0 0 20px rgba(207,181,59,0.5); transform: scale(1.3); }
+    .timeline-dot { transition: background-color 0.2s ease; }
+    .timeline-dot.active { background: #CFB53B; }
 
     /* Lightbox */
     #lightbox { transition: opacity 0.3s ease, visibility 0.3s ease; }
@@ -322,10 +294,10 @@
     #lightbox img { transition: transform 0.3s ease; }
 
     /* Tab active */
-    .tab-btn { transition: all 0.3s ease; position: relative; }
+    .tab-btn { transition: color 0.2s ease; position: relative; }
     .tab-btn::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 2px; background: #CFB53B; transform: scaleX(0); transition: transform 0.3s ease; }
     .tab-btn.active::after { transform: scaleX(1); }
-    .tab-btn.active { color: #CFB53B; }
+    .tab-btn.active { color: #8B7500; }
 
     /* Section fade in */
     .reveal { }
@@ -337,15 +309,15 @@
     /* Navbar transparent over hero (legacy — kept for any stray usage) */
     #navbar.navbar-hero .nav-link.tab-btn { color: rgba(255,255,255,0.85); }
     #navbar.navbar-hero .nav-link.tab-btn:hover { color: #CFB53B; }
-    #navbar.navbar-hero .nav-link.tab-btn.active { color: #CFB53B; }
+    #navbar.navbar-hero .nav-link.tab-btn.active { color: #8B7500; }
 
     /* Brothers page — sidebar + chip strip */
     #brothers-chip-strip { scrollbar-width: none; -ms-overflow-style: none; }
     #brothers-chip-strip::-webkit-scrollbar { display: none; }
     .brothers-chip {
       flex-shrink: 0;
-      padding: 6px 2px 10px;
-      margin-right: 18px;
+      padding: 8px 0;
+      margin-right: 16px;
       border: 0;
       border-bottom: 2px solid transparent;
       background: transparent;
@@ -359,63 +331,48 @@
     .brothers-chip:hover { color: #1C1C2E; }
     .brothers-chip.active {
       color: #1C1C2E;
-      font-weight: 600;
+      font-weight: 500;
       border-bottom-color: #CFB53B;
     }
 
     .brothers-sidebar-item {
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-left: 2px solid transparent;
       border-radius: 0 8px 8px 0;
-      transition: background 0.3s ease, border-color 0.3s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
       cursor: pointer;
       display: flex;
       align-items: baseline;
       gap: 10px;
     }
     .brothers-sidebar-item:hover {
-      background: rgba(207, 181, 59, 0.08);
-      border-left-color: rgba(207, 181, 59, 0.4);
+      background: rgba(28, 28, 46, 0.04);
     }
     .brothers-sidebar-item.active {
-      background: linear-gradient(90deg, rgba(207,181,59,0.12) 0%, rgba(75,29,138,0.08) 100%);
-      border-left: 2px solid transparent;
-      border-image: linear-gradient(180deg, #CFB53B 0%, #B59A1F 35%, #6B3FB8 70%, #4B1D8A 100%) 1;
+      background: rgba(28, 28, 46, 0.05);
+      border-left-color: #CFB53B;
     }
     .brothers-sidebar-item .sidebar-greek {
       font-family: 'Playfair Display', serif;
       font-size: 16px;
       font-weight: 500;
-      color: #B59A1F;
+      color: #4B1D8A;
       letter-spacing: 0.05em;
       flex-shrink: 0;
     }
     .brothers-sidebar-item .sidebar-label {
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 500;
       color: #1C1C2E;
-      letter-spacing: 0.02em;
-      transition: color 0.3s ease;
+      transition: color 0.2s ease;
     }
     .brothers-sidebar-item .sidebar-season {
       font-family: 'Inter', sans-serif;
-      font-size: 10px;
+      font-size: 11px;
       color: #6B7280;
       margin-top: 2px;
-      letter-spacing: 0.05em;
     }
-    .brothers-sidebar-item.active .sidebar-label { color: #B59A1F; }
-    .brothers-sidebar-item.active .sidebar-greek { filter: brightness(0.8); }
-
-    /* Sidebar Greek-letter progression: oldest class gold, newest purple */
-    .brothers-sidebar-item:nth-of-type(1) .sidebar-greek { color: #CFB53B; }
-    .brothers-sidebar-item:nth-of-type(2) .sidebar-greek { color: #B59A1F; }
-    .brothers-sidebar-item:nth-of-type(3) .sidebar-greek { color: #A47B3E; }
-    .brothers-sidebar-item:nth-of-type(4) .sidebar-greek { color: #8B5E5E; }
-    .brothers-sidebar-item:nth-of-type(5) .sidebar-greek { color: #7A4A7E; }
-    .brothers-sidebar-item:nth-of-type(6) .sidebar-greek { color: #6B3FB8; }
-    .brothers-sidebar-item:nth-of-type(7) .sidebar-greek { color: #4B1D8A; }
-    .brothers-sidebar-item:nth-of-type(8) .sidebar-greek { color: #2E0D5C; }
+        .brothers-sidebar-item.active .sidebar-label { color: #1C1C2E; }
 
     /* Shield-only nav logo — clips the crest portion of WebsiteLogo-500w.png
        and tints the white source to gold via CSS filter */
@@ -466,8 +423,7 @@
 
     /* Photo grid */
     .photo-item { overflow: hidden; border-radius: 0.75rem; }
-    .photo-item img { transition: transform 0.5s ease; }
-    .photo-item:hover img { transform: scale(1.08); }
+    .photo-item img { display: block; }
 
     /* ============ MOBILE POLISH (iPhone + small screens) ============ */
     @media (max-width: 640px) {
@@ -654,7 +610,7 @@
   </script>
 
   <!-- Navigation -->
-  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-colors duration-300">
     <div class="w-full px-6 sm:px-8 lg:px-12">
       <div class="flex items-center justify-between h-16 sm:h-20">
         <a href="#" class="flex items-center shrink-0 nav-link group" data-page="home">
@@ -673,14 +629,14 @@
           <a href="#" class="nav-link tab-btn px-3 py-2 text-sm font-medium text-dsp-text hover:text-dsp-gold transition-colors" data-page="portal">Portal</a>
         </div>
         <button id="hamburger" class="lg:hidden flex flex-col gap-1.5 p-2 z-[110]" aria-label="Menu">
-          <span class="block w-6 h-0.5 bg-dsp-text transition-all duration-300 origin-center"></span>
-          <span class="block w-6 h-0.5 bg-dsp-text transition-all duration-300"></span>
-          <span class="block w-6 h-0.5 bg-dsp-text transition-all duration-300 origin-center"></span>
+          <span class="block w-6 h-0.5 bg-dsp-text transition-[transform,opacity] duration-300 origin-center"></span>
+          <span class="block w-6 h-0.5 bg-dsp-text transition-[transform,opacity] duration-300"></span>
+          <span class="block w-6 h-0.5 bg-dsp-text transition-[transform,opacity] duration-300 origin-center"></span>
         </button>
       </div>
     </div>
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="lg:hidden fixed inset-0 w-screen h-screen bg-[#1C1C2E] backdrop-blur-xl z-[100] flex flex-col items-center justify-center gap-6 opacity-0 pointer-events-none transition-all duration-500">
+    <div id="mobile-menu" class="lg:hidden fixed inset-0 w-screen h-screen bg-[#1C1C2E] backdrop-blur-xl z-[100] flex flex-col items-center justify-center gap-6 opacity-0 pointer-events-none transition-opacity duration-500">
       <a href="#" class="mobile-nav text-2xl font-display text-white hover:text-dsp-gold transition-colors" data-page="home">Home</a>
       <a href="#" class="mobile-nav text-2xl font-display text-white hover:text-dsp-gold transition-colors" data-page="recruitment">Recruitment</a>
       <a href="#" class="mobile-nav text-2xl font-display text-white hover:text-dsp-gold transition-colors" data-page="brothers">Brothers</a>
@@ -690,10 +646,10 @@
       <a href="#" class="mobile-nav text-2xl font-display text-white hover:text-dsp-gold transition-colors" data-page="alumni">Alumni</a>
       <a href="#" class="mobile-nav text-2xl font-display text-white hover:text-dsp-gold transition-colors" data-page="portal">Portal</a>
       <div class="flex gap-4 mt-8">
-        <a href="https://www.instagram.com/calpolydeltasig/" target="_blank" class="w-10 h-10 rounded-full border border-dsp-gold/30 flex items-center justify-center text-dsp-gold hover:bg-dsp-gold hover:text-[#1C1C2E] transition-all">
+        <a href="https://www.instagram.com/calpolydeltasig/" target="_blank" class="w-10 h-10 rounded-full border border-dsp-gold/30 flex items-center justify-center text-dsp-gold hover:bg-dsp-gold hover:text-[#1C1C2E] transition-colors">
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
         </a>
-        <a href="https://www.facebook.com/cpdeltasigmapi" target="_blank" class="w-10 h-10 rounded-full border border-dsp-gold/30 flex items-center justify-center text-dsp-gold hover:bg-dsp-gold hover:text-[#1C1C2E] transition-all">
+        <a href="https://www.facebook.com/cpdeltasigmapi" target="_blank" class="w-10 h-10 rounded-full border border-dsp-gold/30 flex items-center justify-center text-dsp-gold hover:bg-dsp-gold hover:text-[#1C1C2E] transition-colors">
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
         </a>
       </div>
@@ -933,12 +889,11 @@
 
   <!-- ======================== PILLARS ======================== -->
   <section id="pillars" class="py-24 sm:py-32 bg-dsp-dark relative">
-    <div aria-hidden="true" class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 50% 60% at 20% 30%, rgba(75,29,138,0.05) 0%, transparent 60%), radial-gradient(ellipse 40% 50% at 85% 75%, rgba(207,181,59,0.04) 0%, transparent 60%);"></div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16 reveal">
-        <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">Our Foundation</p>
-        <h2 class="font-display text-4xl sm:text-5xl font-bold text-dsp-text mb-6">What We Stand For</h2>
-        <div class="w-20 h-0.5 gold-gradient mx-auto mb-6"></div>
+        <p class="text-[#8B7500] text-sm mb-3">Our foundation</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-medium text-dsp-text mb-6">What we stand for</h2>
+        <div class="w-10 h-0.5 bg-dsp-gold mx-auto mb-6"></div>
         <p class="text-dsp-muted max-w-2xl mx-auto leading-relaxed">Founded in 1981, the Kappa Mu Chapter of Delta Sigma Pi is the foremost professional business fraternity on Cal Poly's campus. We develop and shape our brothers through our three pillars.</p>
       </div>
       <div class="grid md:grid-cols-3 gap-8 stagger-cards">
@@ -949,10 +904,10 @@
             <img src="images/768F2FA5-2F1A-4B5A-9277-7D409FF2C0DB-750w.jpeg" alt="Professionalism" class="pillar-img w-full h-full object-cover" loading="lazy">
           </div>
           <div class="p-6 sm:p-8">
-            <div class="pillar-icon w-12 h-12 rounded-xl gold-gradient flex items-center justify-center mb-4 -mt-12 relative z-10 shadow-lg">
-              <svg class="w-6 h-6 text-[#1C1C2E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+            <div class="pillar-icon w-12 h-12 rounded-lg bg-[#F5F3EF] border border-[#1C1C2E]/[0.08] flex items-center justify-center mb-4 -mt-12 relative z-10">
+              <svg class="w-6 h-6 text-[#8B7500]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
             </div>
-            <h3 class="pillar-title font-display text-xl font-bold text-dsp-text mb-3">Professionalism</h3>
+            <h3 class="pillar-title font-display text-xl font-medium text-dsp-text mb-3">Professionalism</h3>
             <p class="pillar-desc text-dsp-muted text-sm leading-relaxed">Being a professional business fraternity, we pride ourselves on providing learn by doing experiences through professional and leadership opportunities. While we are a fraternity only open to students of the Orfalea College of Business, our brothers are interested in a wide variety of companies, positions and industries.</p>
           </div>
         </div>
@@ -963,10 +918,10 @@
             <img src="images/Community_service.jpg" alt="Community Service" class="pillar-img w-full h-full object-cover" loading="lazy">
           </div>
           <div class="p-6 sm:p-8">
-            <div class="pillar-icon w-12 h-12 rounded-xl regal-gradient flex items-center justify-center mb-4 -mt-12 relative z-10 shadow-lg">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+            <div class="pillar-icon w-12 h-12 rounded-lg bg-[#F5F3EF] border border-[#1C1C2E]/[0.08] flex items-center justify-center mb-4 -mt-12 relative z-10">
+              <svg class="w-6 h-6 text-[#8B7500]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
             </div>
-            <h3 class="pillar-title font-display text-xl font-bold text-dsp-text mb-3">Community Service</h3>
+            <h3 class="pillar-title font-display text-xl font-medium text-dsp-text mb-3">Community service</h3>
             <p class="pillar-desc text-dsp-muted text-sm leading-relaxed">Our brothers participate in various service events, utilizing our creativity and business skills to build the surrounding community and give back to others. The brothers of Kappa Mu are dedicated to making a lasting impact in San Luis Obispo County by volunteering in various ways including marathons, fundraisers and food drives.</p>
           </div>
         </div>
@@ -977,10 +932,10 @@
             <img src="images/Brotherhood.jpeg" alt="Brotherhood" class="pillar-img w-full h-full object-cover" loading="lazy">
           </div>
           <div class="p-6 sm:p-8">
-            <div class="pillar-icon w-12 h-12 rounded-xl purple-gradient flex items-center justify-center mb-4 -mt-12 relative z-10 shadow-lg">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+            <div class="pillar-icon w-12 h-12 rounded-lg bg-[#F5F3EF] border border-[#1C1C2E]/[0.08] flex items-center justify-center mb-4 -mt-12 relative z-10">
+              <svg class="w-6 h-6 text-[#8B7500]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
             </div>
-            <h3 class="pillar-title font-display text-xl font-bold text-dsp-text mb-3">Brotherhood</h3>
+            <h3 class="pillar-title font-display text-xl font-medium text-dsp-text mb-3">Brotherhood</h3>
             <p class="pillar-desc text-dsp-muted text-sm leading-relaxed">Our chapter has a unique and inclusive culture unmatched by any other fraternity, sorority, or organization. Our goal is to create a welcoming and inclusive environment, providing each and every brother the opportunity to feel connected with each other and to find their place within the chapter and university.</p>
           </div>
         </div>
@@ -990,25 +945,23 @@
 
   <!-- ======================== STATS ======================== -->
   <section id="stats" class="py-16 relative overflow-hidden">
-    <div class="absolute inset-0 gold-gradient opacity-10"></div>
-    <div class="absolute inset-0" style="background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.02) 10px, rgba(255,255,255,0.02) 20px);"></div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
         <div class="reveal">
-          <p class="text-4xl sm:text-5xl font-bold text-dsp-text counter purple-text-shadow" data-target="300000">0</p>
-          <p class="text-dsp-gold text-sm mt-2 tracking-wider uppercase">National Members</p>
+          <p class="font-display text-4xl sm:text-5xl font-medium text-dsp-text tabular-nums counter" data-target="300000">0</p>
+          <p class="text-dsp-muted text-sm mt-2">National members</p>
         </div>
         <div class="reveal">
-          <p class="text-4xl sm:text-5xl font-bold text-dsp-text counter purple-text-shadow" data-target="200">0</p>
-          <p class="text-dsp-gold text-sm mt-2 tracking-wider uppercase">Collegiate Chapters</p>
+          <p class="font-display text-4xl sm:text-5xl font-medium text-dsp-text tabular-nums counter" data-target="200">0</p>
+          <p class="text-dsp-muted text-sm mt-2">Collegiate chapters</p>
         </div>
         <div class="reveal">
-          <p class="text-4xl sm:text-5xl font-bold text-dsp-text counter purple-text-shadow" data-target="1000">0</p>
-          <p class="text-dsp-gold text-sm mt-2 tracking-wider uppercase">Kappa Mu Initiates</p>
+          <p class="font-display text-4xl sm:text-5xl font-medium text-dsp-text tabular-nums counter" data-target="1000">0</p>
+          <p class="text-dsp-muted text-sm mt-2">Kappa Mu initiates</p>
         </div>
         <div class="reveal">
-          <p class="text-4xl sm:text-5xl font-bold text-dsp-text counter purple-text-shadow" data-target="44">0</p>
-          <p class="text-dsp-gold text-sm mt-2 tracking-wider uppercase">Years at Cal Poly</p>
+          <p class="font-display text-4xl sm:text-5xl font-medium text-dsp-text tabular-nums counter" data-target="45" data-since="1981">0</p>
+          <p class="text-dsp-muted text-sm mt-2">Years at Cal Poly</p>
         </div>
       </div>
     </div>
@@ -1018,53 +971,53 @@
   <section id="chapter-gallery" class="py-12 sm:py-16 bg-dsp-darker relative overflow-hidden">
     <div class="relative group/gallery">
       <!-- Left arrow -->
-      <button id="gallery-prev" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/90 backdrop-blur flex items-center justify-center shadow-lg border border-dsp-gold/20 hover:bg-dsp-gold hover:text-[#1C1C2E] text-dsp-gold transition-all opacity-0 group-hover/gallery:opacity-100">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+      <button id="gallery-prev" class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/90 backdrop-blur flex items-center justify-center shadow-sm border border-[#1C1C2E]/[0.08] hover:bg-dsp-gold hover:text-[#1C1C2E] text-[#8B7500] transition-colors opacity-0 group-hover/gallery:opacity-100">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
       </button>
       <!-- Right arrow -->
-      <button id="gallery-next" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/90 backdrop-blur flex items-center justify-center shadow-lg border border-dsp-gold/20 hover:bg-dsp-gold hover:text-[#1C1C2E] text-dsp-gold transition-all opacity-0 group-hover/gallery:opacity-100">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+      <button id="gallery-next" class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/90 backdrop-blur flex items-center justify-center shadow-sm border border-[#1C1C2E]/[0.08] hover:bg-dsp-gold hover:text-[#1C1C2E] text-[#8B7500] transition-colors opacity-0 group-hover/gallery:opacity-100">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
       </button>
       <!-- Scrollable track (row 1) -->
       <div id="gallery-track" class="flex gap-6 overflow-x-auto scroll-smooth px-8 sm:px-16 pb-4 cursor-grab active:cursor-grabbing" style="scrollbar-width: none; -ms-overflow-style: none;">
-        <div class="gallery-item shrink-0 w-[500px] sm:w-[650px] aspect-[3/2] rounded-2xl overflow-hidden relative shadow-lg border border-white/10">
+        <div class="gallery-item shrink-0 w-[500px] sm:w-[650px] aspect-[3/2] rounded-2xl overflow-hidden relative shadow-sm">
           <img src="images/group-6.jpg" alt="Chapter moment" class="w-full h-full object-cover" loading="lazy">
         </div>
-        <div class="gallery-item shrink-0 w-[350px] sm:w-[450px] aspect-[3/2] rounded-2xl overflow-hidden relative shadow-lg border border-white/10">
+        <div class="gallery-item shrink-0 w-[350px] sm:w-[450px] aspect-[3/2] rounded-2xl overflow-hidden relative shadow-sm">
           <img src="images/group-5.jpg" alt="Chapter moment" class="w-full h-full object-cover" loading="lazy">
         </div>
-        <div class="gallery-item shrink-0 w-[350px] sm:w-[450px] aspect-[3/2] rounded-2xl overflow-hidden relative shadow-lg border border-white/10">
+        <div class="gallery-item shrink-0 w-[350px] sm:w-[450px] aspect-[3/2] rounded-2xl overflow-hidden relative shadow-sm">
           <img src="images/group-2.png" alt="Chapter moment" class="w-full h-full object-cover" loading="lazy">
         </div>
-        <div class="gallery-item shrink-0 w-[350px] sm:w-[450px] aspect-[3/2] rounded-2xl overflow-hidden relative shadow-lg border border-white/10">
+        <div class="gallery-item shrink-0 w-[350px] sm:w-[450px] aspect-[3/2] rounded-2xl overflow-hidden relative shadow-sm">
           <img src="images/carousel-girls-tree.jpg" alt="Chapter moment" class="w-full h-full object-cover" loading="lazy">
         </div>
-        <div class="gallery-item shrink-0 w-[350px] sm:w-[450px] aspect-[3/2] rounded-2xl overflow-hidden relative shadow-lg border border-white/10">
+        <div class="gallery-item shrink-0 w-[350px] sm:w-[450px] aspect-[3/2] rounded-2xl overflow-hidden relative shadow-sm">
           <img src="images/carousel-guys-fence.jpg" alt="Chapter moment" class="w-full h-full object-cover" loading="lazy">
         </div>
-        <div class="gallery-item shrink-0 w-[350px] sm:w-[450px] aspect-[3/2] rounded-2xl overflow-hidden relative shadow-lg border border-white/10">
+        <div class="gallery-item shrink-0 w-[350px] sm:w-[450px] aspect-[3/2] rounded-2xl overflow-hidden relative shadow-sm">
           <img src="images/carousel-festival.jpg" alt="Chapter moment" class="w-full h-full object-cover" loading="lazy">
         </div>
       </div>
 
       <!-- Mobile-only second row (shuffled order + reverse scroll) -->
       <div id="gallery-track-2" class="flex gap-6 overflow-x-auto scroll-smooth px-8 pb-4 cursor-grab active:cursor-grabbing mt-4" style="scrollbar-width: none; -ms-overflow-style: none; display: none;">
-        <div class="gallery-item shrink-0 aspect-[3/2] rounded-2xl overflow-hidden relative shadow-lg border border-white/10">
+        <div class="gallery-item shrink-0 aspect-[3/2] rounded-2xl overflow-hidden relative shadow-sm">
           <img src="images/group-6.jpg" alt="Chapter moment" class="w-full h-full object-cover" loading="lazy">
         </div>
-        <div class="gallery-item shrink-0 aspect-[3/2] rounded-2xl overflow-hidden relative shadow-lg border border-white/10">
+        <div class="gallery-item shrink-0 aspect-[3/2] rounded-2xl overflow-hidden relative shadow-sm">
           <img src="images/group-2.png" alt="Chapter moment" class="w-full h-full object-cover" loading="lazy">
         </div>
-        <div class="gallery-item shrink-0 aspect-[3/2] rounded-2xl overflow-hidden relative shadow-lg border border-white/10">
+        <div class="gallery-item shrink-0 aspect-[3/2] rounded-2xl overflow-hidden relative shadow-sm">
           <img src="images/group-5.jpg" alt="Chapter moment" class="w-full h-full object-cover" loading="lazy">
         </div>
-        <div class="gallery-item shrink-0 aspect-[3/2] rounded-2xl overflow-hidden relative shadow-lg border border-white/10">
+        <div class="gallery-item shrink-0 aspect-[3/2] rounded-2xl overflow-hidden relative shadow-sm">
           <img src="images/carousel-festival.jpg" alt="Chapter moment" class="w-full h-full object-cover" loading="lazy">
         </div>
-        <div class="gallery-item shrink-0 aspect-[3/2] rounded-2xl overflow-hidden relative shadow-lg border border-white/10">
+        <div class="gallery-item shrink-0 aspect-[3/2] rounded-2xl overflow-hidden relative shadow-sm">
           <img src="images/carousel-girls-tree.jpg" alt="Chapter moment" class="w-full h-full object-cover" loading="lazy">
         </div>
-        <div class="gallery-item shrink-0 aspect-[3/2] rounded-2xl overflow-hidden relative shadow-lg border border-white/10">
+        <div class="gallery-item shrink-0 aspect-[3/2] rounded-2xl overflow-hidden relative shadow-sm">
           <img src="images/carousel-guys-fence.jpg" alt="Chapter moment" class="w-full h-full object-cover" loading="lazy">
         </div>
       </div>
@@ -1075,9 +1028,9 @@
   <section id="companies" class="py-24 sm:py-32 bg-dsp-darker relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16 reveal">
-        <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">Our Alumni Network</p>
-        <h2 class="font-display text-4xl sm:text-5xl font-bold regal-text">Where Our Brothers Are Now</h2>
-        <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6 mb-4"></div>
+        <p class="text-[#8B7500] text-sm mb-3">Our alumni network</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-medium regal-text">Where our brothers are now</h2>
+        <div class="w-10 h-0.5 bg-dsp-gold mx-auto mt-6 mb-4"></div>
         <p class="text-dsp-muted max-w-xl mx-auto">From Big Four to Silicon Valley to Disney, our alumni are everywhere.</p>
       </div>
       <!-- Row 1: scrolls left -->
@@ -1163,29 +1116,29 @@
     </svg>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16 reveal">
-        <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">From Our Leader</p>
-        <h2 class="font-display text-4xl sm:text-5xl font-bold regal-text">Message From The President</h2>
-        <div class="w-20 h-0.5 gold-gradient mx-auto mt-6"></div>
+        <p class="text-[#8B7500] text-sm mb-3">From our leader</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-medium regal-text">A message from the president</h2>
+        <div class="w-10 h-0.5 bg-dsp-gold mx-auto mt-6"></div>
       </div>
       <div class="grid lg:grid-cols-5 gap-12 items-start">
         <div class="lg:col-span-2 flex flex-col items-center reveal">
-          <div class="w-48 h-48 rounded-full gold-gradient p-1 mb-6">
+          <div class="w-48 h-48 rounded-full bg-white border border-[#1C1C2E]/[0.08] p-1 mb-6">
             <img src="images/gianna-murrell-headshot-500w.jpg" alt="Gianna Murrell" class="w-full h-full rounded-full object-cover">
           </div>
-          <h3 class="font-display text-2xl font-bold text-dsp-text">Gianna Murrell</h3>
-          <p class="text-dsp-gold text-sm tracking-wider uppercase mt-1">Chapter President</p>
+          <h3 class="font-display text-2xl font-medium text-dsp-text">Gianna Murrell</h3>
+          <p class="text-[#8B7500] text-sm mt-1">Chapter president</p>
         </div>
         <div class="lg:col-span-3 reveal">
           <div class="relative">
             <svg class="absolute -top-6 -left-4 w-16 h-16 text-dsp-gold/10" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-            <div class="space-y-4 text-dsp-text/90 leading-relaxed pl-4 border-l-2 border-dsp-gold/30">
+            <div class="space-y-4 text-dsp-text/90 leading-relaxed pl-4 border-l-2 border-dsp-gold/60">
               <p>The International Fraternity of Delta Sigma Pi is a co-ed professional business fraternity organized to foster the study of business in universities. Founded on November 7, 1907, over 300,000 members hold the high honor of being a Deltasig and extending our values as business leaders across the nation.</p>
               <p>The Kappa Mu Chapter of California Polytechnic State University, San Luis Obispo was established on April 4, 1981. The Kappa Mu Chapter emphasizes three pillars of professionalism, community service, and brotherhood. These pillars are executed bi-annually during our Tri-Pillar trip, where active brothers visit a new location to develop professional business acumen, give back to the community through service, and strengthen internal bonds during brotherhood events.</p>
               <p>Our Chapter provides professional opportunities through corporate tours, guest speakers, and our vast alumni network. With over 1,000 initiates, the Kappa Mu chapter has the resources to connect with brothers all over the world in a diverse set of industries. We are proud to watch our brothers evolve past commencement and stay involved as members of our Alumni Chapter.</p>
               <p>Kappa Mu believes that those who profit most serve best, and since we all hope to profit it is our obligation to serve. Our values bring uniquely talented and tenacious students together to excellence as business leaders, community members, and empathetic brothers. Our tightly knit brotherhood distinguishes Kappa Mu because being a Kappa Mu is not just four years, but for life.</p>
-              <p class="text-dsp-muted italic">Please explore our website to learn more about Delta Sigma Pi, and do not hesitate to reach out to me to connect and learn more about the chapter.</p>
+              <p class="text-dsp-muted">Please explore our website to learn more about Delta Sigma Pi, and do not hesitate to reach out to me to connect and learn more about the chapter.</p>
             </div>
-            <p class="mt-6 text-dsp-gold font-display text-lg italic">Best, Gianna Murrell</p>
+            <p class="mt-6 text-[#8B7500] font-display text-lg">Best, Gianna Murrell</p>
           </div>
         </div>
       </div>
@@ -1197,8 +1150,6 @@
        the give-back ask. Visually distinct (gold radial wash) so it stands apart from
        the surrounding dark sections without breaking the cinematic flow. -->
   <section id="home-support" class="py-24 sm:py-32 bg-dsp-dark relative overflow-hidden">
-    <!-- Gold radial wash — makes this section pop against the darker neighbors -->
-    <div aria-hidden="true" class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 70% 60% at 50% 35%, rgba(207,181,59,0.20) 0%, rgba(207,181,59,0.06) 40%, transparent 75%);"></div>
     <!-- Faint Rose of Deltasig watermark, mirroring the president section's flourish -->
     <svg aria-hidden="true" class="absolute pointer-events-none" width="200" height="240" viewBox="0 0 60 70" fill="none" stroke="#CFB53B" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" style="bottom:-30px; left:-50px; opacity:0.06;">
       <path d="M30 8 C18 10, 12 22, 18 32 C24 38, 36 38, 42 32 C48 22, 42 10, 30 8 Z"/>
@@ -1206,22 +1157,22 @@
       <path d="M30 38 L30 66"/>
     </svg>
     <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3 reveal">Give Back</p>
-      <h2 class="font-display text-4xl sm:text-5xl font-bold regal-text reveal">Continue the Legacy</h2>
-      <div class="w-20 h-0.5 gold-gradient mx-auto mt-6 mb-8 reveal"></div>
+      <p class="text-[#8B7500] text-sm mb-3 reveal">Give back</p>
+      <h2 class="font-display text-4xl sm:text-5xl font-medium regal-text reveal">Continue the legacy</h2>
+      <div class="w-10 h-0.5 bg-dsp-gold mx-auto mt-6 mb-8 reveal"></div>
       <p class="text-dsp-text/90 text-lg leading-relaxed max-w-2xl mx-auto mb-10 reveal">
         The Kappa Mu Chapter Leadership Fund directly supports professional
         development, community service, and brotherhood events for our active
         brothers. Every gift powers the next generation of Deltasigs.
       </p>
-      <a href="https://www.deltasigmapi.org/giving-back/opportunities-to-give/donate" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-10 py-4 rounded-full gold-gradient text-[#1C1C2E] font-semibold text-sm tracking-[0.2em] uppercase hover:shadow-2xl hover:shadow-dsp-gold/30 transition-all hover:scale-105 reveal">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <a href="https://www.deltasigmapi.org/giving-back/opportunities-to-give/donate" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-[10px] bg-dsp-gold text-[#1C1C2E] font-medium text-sm hover:bg-dsp-gold-dark transition-colors duration-200 reveal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
         </svg>
         Donate to Kappa Mu
       </a>
       <p class="text-dsp-muted text-xs mt-6 reveal">
-        Designate your gift to <span class="text-dsp-gold/80">"Chapter Leadership Funds"</span> under <span class="text-dsp-gold/80">"Investing in: Kappa Mu"</span>
+        Designate your gift to <span class="text-[#DBCA6A]">"Chapter Leadership Funds"</span> under <span class="text-[#DBCA6A]">"Investing in: Kappa Mu"</span>
       </p>
     </div>
   </section>
@@ -1230,40 +1181,40 @@
   <section id="about" class="py-24 sm:py-32 bg-dsp-darker relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16 reveal">
-        <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">Our Story</p>
-        <h2 class="font-display text-4xl sm:text-5xl font-bold regal-text">The History of Delta Sigma Pi</h2>
-        <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6"></div>
+        <p class="text-[#8B7500] text-sm mb-3">Our story</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-medium regal-text">The history of Delta Sigma Pi</h2>
+        <div class="w-10 h-0.5 bg-dsp-gold mx-auto mt-6"></div>
       </div>
       <div class="max-w-3xl mx-auto">
         <div class="reveal">
           <p class="text-dsp-text/90 leading-relaxed mb-6">Delta Sigma Pi is a co-ed professional business fraternity organized to foster the study of business in universities and was founded on November 7, 1907 at New York University by Harold Valentine Jacobs, Alexander Frank Makay, Alfred Moysello and Henry Albert Tienken.</p>
           <p class="text-dsp-text/90 leading-relaxed mb-8">With over 280,000 members and 200 collegiate chapters around the country, Delta Sigma Pi continues to develop principled business leaders for the future by providing a lifetime of opportunity for our members.</p>
           <!-- Timeline -->
-          <div class="space-y-8 relative before:absolute before:left-4 before:top-0 before:bottom-0 before:w-0.5 before:bg-gradient-to-b before:from-dsp-gold/50 before:via-dsp-gold/30 before:to-transparent">
+          <div class="space-y-8 relative before:absolute before:left-4 before:top-0 before:bottom-0 before:w-0.5 before:bg-[#1C1C2E]/[0.08]">
             <div class="flex gap-4 items-start">
-              <div class="w-8 h-8 rounded-full gold-gradient flex items-center justify-center shrink-0 timeline-dot relative z-10 shadow-lg">
-                <span class="text-[10px] font-bold text-[#1C1C2E]">1</span>
+              <div class="w-8 h-8 rounded-full gold-gradient flex items-center justify-center shrink-0 timeline-dot relative z-10">
+                <span class="text-[11px] font-medium text-[#1C1C2E]">1</span>
               </div>
               <div>
-                <p class="text-dsp-gold font-semibold">November 7, 1907</p>
+                <p class="text-[#8B7500] font-medium">November 7, 1907</p>
                 <p class="text-dsp-muted text-sm">Delta Sigma Pi founded at New York University</p>
               </div>
             </div>
             <div class="flex gap-4 items-start">
-              <div class="w-8 h-8 rounded-full purple-gradient purple-glow flex items-center justify-center shrink-0 timeline-dot relative z-10 shadow-lg">
-                <span class="text-[10px] font-bold text-white">2</span>
+              <div class="w-8 h-8 rounded-full gold-gradient flex items-center justify-center shrink-0 timeline-dot relative z-10">
+                <span class="text-[11px] font-medium text-[#1C1C2E]">2</span>
               </div>
               <div>
-                <p class="text-dsp-gold font-semibold">April 4, 1981</p>
+                <p class="text-[#8B7500] font-medium">April 4, 1981</p>
                 <p class="text-dsp-muted text-sm">Kappa Mu Chapter chartered at Cal Poly SLO</p>
               </div>
             </div>
             <div class="flex gap-4 items-start">
-              <div class="w-8 h-8 rounded-full gold-gradient flex items-center justify-center shrink-0 timeline-dot relative z-10 shadow-lg">
-                <span class="text-[10px] font-bold text-[#1C1C2E]">3</span>
+              <div class="w-8 h-8 rounded-full gold-gradient flex items-center justify-center shrink-0 timeline-dot relative z-10">
+                <span class="text-[11px] font-medium text-[#1C1C2E]">3</span>
               </div>
               <div>
-                <p class="text-dsp-gold font-semibold">Present Day</p>
+                <p class="text-[#8B7500] font-medium">Present Day</p>
                 <p class="text-dsp-muted text-sm">1,000+ initiates and growing strong</p>
               </div>
             </div>
@@ -1275,22 +1226,16 @@
 
   <!-- ======================== FINAL CTA BANNER ======================== -->
   <section id="home-cta" class="relative overflow-hidden" style="background:#1C1C2E; padding: 120px 0;">
-    <!-- Faint outlined Greek letters in background -->
-    <!-- Royal purple radial wash + outlined Greek letters in background -->
-    <div aria-hidden="true" class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(75,29,138,0.35) 0%, rgba(75,29,138,0.15) 40%, transparent 75%);"></div>
-    <div aria-hidden="true" class="absolute inset-0 flex items-center justify-center pointer-events-none select-none" style="font-family:'Playfair Display',serif; font-size:clamp(180px,28vw,460px); font-weight:500; color:transparent; -webkit-text-stroke:1.5px rgba(155,125,200,0.45); line-height:1; letter-spacing:0.05em;">
-      ΔΣΠ
-    </div>
     <div class="relative max-w-5xl mx-auto px-6 text-center">
-      <p class="tracking-[0.3em] uppercase text-xs mb-8" style="color:#CFB53B;">The Next Chapter</p>
+      <p class="text-sm mb-8" style="color:#CFB53B;">The next chapter</p>
       <h2 class="font-display font-medium leading-[0.95] mb-6" style="font-size:clamp(44px,5vw,88px); color:#F5F3EF; letter-spacing:-0.02em;">
         Join the <em style="font-style:italic; color:#CFB53B; font-weight:500;">next chapter.</em>
       </h2>
-      <p class="font-display italic mb-12" style="color:rgba(245,243,239,0.6); font-size:clamp(16px,1.4vw,20px);">
-        Winter 2027 recruitment starts February 1.
+      <p class="font-display mb-12" style="color:rgba(245,243,239,0.7); font-size:clamp(16px,1.4vw,20px);">
+        Winter 2027 recruitment starts February 1
       </p>
-      <a href="#" data-page="recruitment" class="nav-link cta-final inline-flex items-center gap-4 px-10 py-5 font-semibold tracking-[0.25em] uppercase text-xs relative overflow-hidden" style="background:#CFB53B; color:#1C1C2E; border:1px solid #CFB53B;">
-        <span class="relative z-10">Come Rush With Us</span>
+      <a href="#" data-page="recruitment" class="nav-link cta-final inline-flex items-center gap-4 px-8 py-4 font-medium text-sm relative overflow-hidden rounded-[10px]" style="background:#CFB53B; color:#1C1C2E; border:1px solid #CFB53B;">
+        <span class="relative z-10">Come rush with us</span>
         <svg class="relative z-10" width="22" height="10" viewBox="0 0 20 10" fill="none"><path d="M0 5H19M19 5L15 1M19 5L15 9" stroke="currentColor" stroke-width="1.5"/></svg>
       </a>
     </div>
@@ -1473,7 +1418,7 @@
       left: 15%;
       right: 15%;
       height: 1px;
-      background: linear-gradient(90deg, transparent, #CFB53B 25%, #DBCA6A 45%, #6B3FB8 70%, #4B1D8A 88%, transparent);
+      background: #CFB53B; opacity: 0.6;
       z-index: 2;
       opacity: 0;
       animation: fadeIn 1.5s 1.8s forwards;
@@ -1507,11 +1452,9 @@
     }
     .recruit-hero .recruit-eyebrow {
       font-family: 'Inter', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: #B59A1F;
+      font-size: 14px;
+      font-weight: 500;
+      color: #8B7500;
       margin-bottom: 20px;
       opacity: 0;
       animation: fadeIn 1s 0.5s forwards;
@@ -1553,12 +1496,7 @@
       font-weight: 500;
       position: relative;
       display: inline-block;
-      background: linear-gradient(135deg, #B59A1F 0%, #CFB53B 30%, #6B3FB8 70%, #4B1D8A 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-      padding-bottom: 0.15em; margin-bottom: -0.15em;
+      color: #8B7500;
     }
     .recruit-hero .headline em::after {
       content: '';
@@ -1567,7 +1505,7 @@
       right: 0;
       bottom: 0.08em;
       height: 2px;
-      background: linear-gradient(90deg, transparent, #CFB53B 25%, #DBCA6A 45%, #6B3FB8 70%, #4B1D8A 88%, transparent);
+      background: #CFB53B; opacity: 0.6;
       transform: scaleX(0);
       transform-origin: left;
       animation: underlineIn 1.2s 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -1634,8 +1572,6 @@
   </style>
 
   <section class="recruit-hero" id="recruit-hero">
-    <!-- Royal purple radial wash -->
-    <div aria-hidden="true" class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse 70% 55% at 50% 55%, rgba(75,29,138,0.08) 0%, rgba(75,29,138,0.04) 40%, transparent 75%); z-index: 0;"></div>
     <!-- Architrave and baseline rules -->
     <div class="architrave"></div>
     <div class="baseline"></div>
@@ -1739,23 +1675,9 @@
   <style>
     .recruit-countdown {
       position: relative;
-      padding: 60px 24px 80px;
-      background:
-        radial-gradient(ellipse at 80% 70%, rgba(75,29,138,0.06) 0%, transparent 55%),
-        radial-gradient(ellipse at 50% 0%, #FBF9F3 0%, #F5F3EF 60%, #EDEAE2 100%);
+      padding: 64px 24px 80px;
+      background: #F5F3EF;
       overflow: hidden;
-    }
-    .recruit-countdown::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(207, 181, 59, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(207, 181, 59, 0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse at center, black 10%, transparent 70%);
-      -webkit-mask-image: radial-gradient(ellipse at center, black 10%, transparent 70%);
-      pointer-events: none;
     }
     .countdown-inner {
       position: relative;
@@ -1768,12 +1690,10 @@
       align-items: center;
       gap: 14px;
       font-family: 'Inter', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      color: #B59A1F;
-      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #8B7500;
+      margin-bottom: 16px;
     }
     .countdown-eyebrow::before, .countdown-eyebrow::after {
       content: '';
@@ -1787,7 +1707,6 @@
       height: 7px;
       background: #CFB53B;
       border-radius: 50%;
-      animation: cdPulse 2s ease-in-out infinite;
     }
     @keyframes cdPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(207, 181, 59, 0.5); }
@@ -1800,20 +1719,18 @@
       line-height: 1.05;
       letter-spacing: -0.015em;
       color: #1C1C2E;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .countdown-heading em {
       font-style: italic;
-      color: #B59A1F;
+      color: #8B7500;
     }
     .countdown-date {
       font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
+      font-size: 15px;
+      font-weight: 400;
       color: #5C5C6E;
-      margin-bottom: 44px;
+      margin-bottom: 40px;
     }
     .countdown-date .sep {
       display: inline-block;
@@ -1835,23 +1752,10 @@
     .countdown-block {
       position: relative;
       background: #FFFFFF;
-      border: 1px solid rgba(207, 181, 59, 0.35);
+      border: 1px solid rgba(28,28,46,0.08);
       border-radius: 12px;
       padding: 28px 12px 20px;
       overflow: hidden;
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
-    }
-    .countdown-block::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, #CFB53B 25%, #DBCA6A 45%, #6B3FB8 70%, #4B1D8A 85%, transparent);
-    }
-    .countdown-block:hover {
-      transform: translateY(-4px);
-      border-color: #CFB53B;
-      box-shadow: 0 12px 30px rgba(207, 181, 59, 0.15);
     }
     .countdown-number {
       font-family: 'Playfair Display', serif;
@@ -1860,34 +1764,29 @@
       line-height: 1;
       color: #1C1C2E;
       letter-spacing: -0.02em;
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+      font-variant-numeric: tabular-nums;
       display: inline-block;
-      will-change: transform;
     }
     .countdown-number.flip {
-      animation: cdFlip 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: cdFlip 0.3s ease-out;
     }
     @keyframes cdFlip {
-      0% { transform: rotateX(0); }
-      50% { transform: rotateX(90deg); opacity: 0.2; color: #B59A1F; }
-      100% { transform: rotateX(0); opacity: 1; color: #1C1C2E; }
+      0% { opacity: 0.3; transform: translateY(-4px); }
+      100% { opacity: 1; transform: none; }
     }
     .countdown-label {
       display: block;
       margin-top: 8px;
       font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: #8B7500;
+      font-size: 13px;
+      font-weight: 400;
+      color: #6B7280;
     }
 
     .countdown-footer {
       margin-top: 40px;
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
       color: #5C5C6E;
       max-width: 520px;
       margin-left: auto;
@@ -1899,20 +1798,17 @@
       align-items: center;
       gap: 8px;
       font-family: 'Inter', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: #B59A1F;
+      font-size: 12px;
+      font-weight: 500;
+      color: #8B7500;
       margin-top: 16px;
     }
 
     @media (max-width: 640px) {
       .recruit-countdown { padding: 50px 16px 60px; }
-      .countdown-eyebrow { font-size: 10px; letter-spacing: 0.3em; }
       .countdown-grid { gap: 8px; max-width: 100%; }
       .countdown-block { padding: 20px 8px 16px; border-radius: 10px; }
-      .countdown-date { font-size: 11px; letter-spacing: 0.18em; margin-bottom: 30px; }
+      .countdown-date { font-size: 13px; margin-bottom: 32px; }
     }
 
     /* ==================== RUSH WEEK TICKETS ==================== */
@@ -1920,21 +1816,20 @@
     .rush-ticket-row {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .rush-ticket {
       padding: 16px 20px;
-      border-radius: 16px;
+      border-radius: 12px;
       background: #FFFFFF;
-      border: 1px solid rgba(207,181,59,0.18);
-      box-shadow: 0 3px 14px rgba(28,28,46,0.05);
+      border: 1px solid rgba(28,28,46,0.08);
       display: grid;
       grid-template-columns: 64px 1fr;
       grid-template-rows: auto auto;
-      column-gap: 18px;
+      column-gap: 16px;
       row-gap: 2px;
       align-items: center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
       position: relative;
       overflow: hidden;
     }
@@ -1943,45 +1838,35 @@
       position: absolute;
       left: 0; top: 0; bottom: 0;
       width: 3px;
-      background: linear-gradient(180deg, #CFB53B 0%, #6B3FB8 100%);
-      opacity: 0.5;
-      transition: opacity 0.3s, width 0.3s;
+      background: #CFB53B;
     }
-    .rush-ticket:hover { transform: translateX(4px); box-shadow: 0 8px 22px rgba(28,28,46,0.09); border-color: rgba(207,181,59,0.35); }
-    .rush-ticket:hover::before { opacity: 1; width: 4px; }
+    .rush-ticket:hover { box-shadow: 0 4px 16px rgba(28,28,46,0.06); border-color: rgba(28,28,46,0.14); }
     .rush-index {
       grid-column: 1;
       grid-row: 1 / 3;
       font-family: 'Playfair Display', serif;
-      font-size: 52px;
-      font-weight: 700;
+      font-size: 48px;
+      font-weight: 500;
       line-height: 1;
       text-align: center;
-      background: linear-gradient(135deg, #CFB53B 0%, #DBCA6A 35%, #6B3FB8 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
+      color: #8B7500;
+      font-variant-numeric: tabular-nums;
       align-self: center;
-      padding-bottom: 0.15em; margin-bottom: -0.15em;
     }
     .rush-rule { display: none; }
     .rush-day {
       grid-column: 2;
       grid-row: 1;
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      font-weight: 700;
-      color: #B59A1F;
-      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 500;
+      color: #8B7500;
       line-height: 1.3;
       margin: 0;
       align-self: end;
     }
     .rush-day span {
-      color: #1C1C2E;
-      opacity: 0.55;
-      font-weight: 600;
+      color: #6B7280;
+      font-weight: 400;
       margin-left: 6px;
     }
     .rush-theme {
@@ -1989,7 +1874,7 @@
       grid-row: 2;
       font-family: 'Playfair Display', serif;
       font-size: 19px;
-      font-weight: 600;
+      font-weight: 500;
       color: #1C1C2E;
       line-height: 1.2;
       margin: 0;
@@ -2008,15 +1893,14 @@
       }
       .rush-ticket {
         min-height: 260px;
-        padding: 26px 22px;
+        padding: 24px;
         display: flex;
         flex-direction: column;
-        gap: 14px;
+        gap: 16px;
         grid-template-columns: initial;
         grid-template-rows: initial;
       }
       .rush-ticket::before { display: none; }
-      .rush-ticket:hover { transform: translateY(-4px); }
       .rush-index {
         font-size: 56px;
         text-align: left;
@@ -2025,8 +1909,8 @@
         padding-right: 8px;
         overflow: visible;
       }
-      .rush-rule { display: block; width: 28px; height: 2px; background: linear-gradient(90deg, #CFB53B, #6B3FB8); border-radius: 2px; }
-      .rush-day { font-size: 10px; line-height: 1.5; align-self: initial; }
+      .rush-rule { display: block; width: 28px; height: 2px; background: #CFB53B; border-radius: 1px; }
+      .rush-day { font-size: 13px; line-height: 1.5; align-self: initial; }
       .rush-day span { display: block; margin-left: 0; }
       .rush-theme { font-size: 20px; margin-top: auto; align-self: initial; }
     }
@@ -2056,7 +1940,7 @@
         </div>
       </div>
 
-      <p class="countdown-footer">See you on day one of recruitment.</p>
+      <p class="countdown-footer">See you on day one of recruitment</p>
     </div>
   </section>
 
@@ -2113,10 +1997,10 @@
   <section id="rush-events" class="py-24 sm:py-28 bg-dsp-dark relative">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12 reveal">
-        <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">Winter 2027</p>
-        <h2 class="font-display text-4xl sm:text-5xl font-bold regal-text">Rush Week</h2>
-        <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6 mb-4"></div>
-        <p class="text-dsp-muted max-w-xl mx-auto">8–10 PM · Building 3, Orfalea College of Business. Make it to as many nights as you can.</p>
+        <p class="text-[#8B7500] text-sm mb-3">Winter 2027</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-medium regal-text">Rush week</h2>
+        <div class="w-10 h-0.5 bg-dsp-gold mx-auto mt-6 mb-4"></div>
+        <p class="text-dsp-muted max-w-xl mx-auto">8 to 10 PM in Building 3, Orfalea College of Business. Make it to as many nights as you can.</p>
       </div>
 
       <div class="rush-ticket-row stagger-cards">
@@ -2124,7 +2008,7 @@
           <span class="rush-index">01</span>
           <span class="rush-rule"></span>
           <p class="rush-day">Mon<span>Feb 1</span></p>
-          <h3 class="rush-theme">Meet the Chapter</h3>
+          <h3 class="rush-theme">Meet the chapter</h3>
         </article>
         <article class="rush-ticket">
           <span class="rush-index">02</span>
@@ -2142,17 +2026,17 @@
           <span class="rush-index">04</span>
           <span class="rush-rule"></span>
           <p class="rush-day">Thu<span>Feb 4</span></p>
-          <h3 class="rush-theme">Community Service</h3>
+          <h3 class="rush-theme">Community service</h3>
         </article>
         <article class="rush-ticket">
           <span class="rush-index">05</span>
           <span class="rush-rule"></span>
           <p class="rush-day">Fri<span>Feb 5</span></p>
-          <h3 class="rush-theme">Chapter Chats</h3>
+          <h3 class="rush-theme">Chapter chats</h3>
         </article>
       </div>
 
-      <p class="text-center text-dsp-muted text-xs mt-10 italic">Final schedule confirmed in January. Follow <a href="https://www.instagram.com/calpolydeltasig/" target="_blank" class="underline hover:text-dsp-gold transition-colors">@calpolydeltasig</a> for updates.</p>
+      <p class="text-center text-dsp-muted text-sm mt-10">Final schedule confirmed in January. Follow <a href="https://www.instagram.com/calpolydeltasig/" target="_blank" class="underline hover:text-dsp-gold transition-colors">@calpolydeltasig</a> for updates.</p>
     </div>
   </section>
 
@@ -2161,10 +2045,10 @@
   <section id="rush-alumni-strip" class="py-20 bg-dsp-darker relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-10 reveal">
-        <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">Where Our Alumni Work</p>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold regal-text">1,000+ Brothers. Everywhere.</h2>
-        <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6 mb-4"></div>
-        <p class="text-dsp-muted max-w-xl mx-auto text-sm">From Big Four to Silicon Valley to Disney, our alumni are the network you'll join.</p>
+        <p class="text-[#8B7500] text-sm mb-3">Where our alumni work</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-medium regal-text">1,000 alumni brothers</h2>
+        <div class="w-10 h-0.5 bg-dsp-gold mx-auto mt-6 mb-4"></div>
+        <p class="text-dsp-muted max-w-xl mx-auto text-sm">From the Big Four to Silicon Valley to Disney, these are the companies Kappa Mu alumni work at today</p>
       </div>
       <div class="overflow-hidden relative">
         <div class="flex marquee-track" style="width: max-content;">
@@ -2204,30 +2088,30 @@
   <section id="recruitment" class="py-24 sm:py-32 bg-dsp-dark relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16 reveal">
-        <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">Join Us</p>
-        <h2 class="font-display text-4xl sm:text-5xl font-bold regal-text">Hear From Our Brothers</h2>
-        <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6 mb-4"></div>
-        <p class="text-dsp-muted max-w-xl mx-auto">Don't just take our word for it. Hear what our brothers have to say about their Delta Sigma Pi experience.</p>
+        <p class="text-[#8B7500] text-sm mb-3">Join us</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-medium regal-text">Hear from our brothers</h2>
+        <div class="w-10 h-0.5 bg-dsp-gold mx-auto mt-6 mb-4"></div>
+        <p class="text-dsp-muted max-w-xl mx-auto">Six brothers on why they rushed and what stayed with them</p>
       </div>
       <!-- Testimonial Storyline -->
       <div class="relative max-w-5xl mx-auto">
         <!-- Center timeline line -->
-        <div class="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-dsp-gold/50 via-dsp-gold/20 to-transparent hidden md:block"></div>
+        <div class="absolute left-1/2 top-0 bottom-0 w-px bg-[#1C1C2E]/[0.08] hidden md:block"></div>
 
         <!-- Testimonial 1 — left quote, right photo -->
         <div class="testimonial-row relative flex flex-col md:flex-row items-center gap-8 mb-16 reveal">
           <div class="md:w-1/2 md:pr-12 md:text-right">
             <svg class="w-8 h-8 text-dsp-gold/30 mb-4 md:ml-auto" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-            <p class="text-dsp-text/90 text-lg leading-relaxed mb-4 font-light italic">"I chose to go to recruitment because coming into college, I wanted to find a sense of professionalism. I can say with my full heart that Delta Sigma Pi has done just that and more. I couldn't imagine my life without it."</p>
+            <p class="text-dsp-text/90 text-lg leading-relaxed mb-4">"I chose to go to recruitment because coming into college, I wanted to find a sense of professionalism. I can say with my full heart that Delta Sigma Pi has done just that and more. I couldn't imagine my life without it."</p>
             <p class="text-dsp-text font-semibold">Maya Thoma</p>
-            <p class="text-dsp-gold text-sm">4th Year</p>
+            <p class="text-[#8B7500] text-sm">4th Year</p>
           </div>
           <!-- Timeline dot -->
-          <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full gold-gradient shadow-lg hidden md:block z-10"></div>
+          <div class="absolute left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-dsp-gold hidden md:block z-10"></div>
           <!-- Photo -->
           <div class="md:w-1/2 md:pl-12">
-            <div class="testimonial-photo w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-lg">
-              <img src="images/recruit-1-dunes-cartwheel.png" alt="Brothers at the dunes" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy">
+            <div class="testimonial-photo w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-sm">
+              <img src="images/recruit-1-dunes-cartwheel.png" alt="Brothers at the dunes" class="w-full h-full object-cover" loading="lazy">
             </div>
           </div>
         </div>
@@ -2236,14 +2120,14 @@
         <div class="testimonial-row relative flex flex-col md:flex-row-reverse items-center gap-8 mb-16 reveal">
           <div class="md:w-1/2 md:pl-12 md:text-left">
             <svg class="w-8 h-8 text-dsp-gold/30 mb-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-            <p class="text-dsp-text/90 text-lg leading-relaxed mb-4 font-light italic">"It's not 4 years, it's for life."</p>
+            <p class="text-dsp-text/90 text-lg leading-relaxed mb-4">"It's not 4 years, it's for life."</p>
             <p class="text-dsp-text font-semibold">Max Chizzo</p>
-            <p class="text-dsp-gold text-sm mb-3">1st Year</p>
+            <p class="text-[#8B7500] text-sm">1st Year</p>
           </div>
-          <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full purple-gradient shadow-lg hidden md:block z-10"></div>
+          <div class="absolute left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-dsp-gold hidden md:block z-10"></div>
           <div class="md:w-1/2 md:pr-12">
-            <div class="testimonial-photo w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-lg">
-              <img src="images/recruit-2-dunes-asp.png" alt="Brothers in ASP hoodies at the dunes" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy">
+            <div class="testimonial-photo w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-sm">
+              <img src="images/recruit-2-dunes-asp.png" alt="Brothers in ASP hoodies at the dunes" class="w-full h-full object-cover" loading="lazy">
             </div>
           </div>
         </div>
@@ -2252,14 +2136,14 @@
         <div class="testimonial-row relative flex flex-col md:flex-row items-center gap-8 mb-16 reveal">
           <div class="md:w-1/2 md:pr-12 md:text-right">
             <svg class="w-8 h-8 text-dsp-gold/30 mb-4 md:ml-auto" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-            <p class="text-dsp-text/90 text-lg leading-relaxed mb-4 font-light italic">"When I came to Cal Poly, I was determined to find a community of motivated and innovative students. After the first day of recruitment, I could sense this, along with a tight knit and positive community that I knew I wanted to be a part of. In Deltasig, I've found friends, mentors, and a constant support system."</p>
+            <p class="text-dsp-text/90 text-lg leading-relaxed mb-4">"When I came to Cal Poly, I was determined to find a community of motivated and innovative students. After the first day of recruitment, I could sense this, along with a tight knit and positive community that I knew I wanted to be a part of. In Deltasig, I've found friends, mentors, and a constant support system."</p>
             <p class="text-dsp-text font-semibold">Kendall Jones</p>
-            <p class="text-dsp-gold text-sm">4th Year</p>
+            <p class="text-[#8B7500] text-sm">4th Year</p>
           </div>
-          <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full gold-gradient shadow-lg hidden md:block z-10"></div>
+          <div class="absolute left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-dsp-gold hidden md:block z-10"></div>
           <div class="md:w-1/2 md:pl-12">
-            <div class="testimonial-photo w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-lg">
-              <img src="images/carousel-girls-tree.jpg" alt="Chapter brothers by the tree" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy">
+            <div class="testimonial-photo w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-sm">
+              <img src="images/carousel-girls-tree.jpg" alt="Chapter brothers by the tree" class="w-full h-full object-cover" loading="lazy">
             </div>
           </div>
         </div>
@@ -2268,14 +2152,14 @@
         <div class="testimonial-row relative flex flex-col md:flex-row-reverse items-center gap-8 mb-16 reveal">
           <div class="md:w-1/2 md:pl-12 md:text-left">
             <svg class="w-8 h-8 text-dsp-gold/30 mb-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-            <p class="text-dsp-text/90 text-lg leading-relaxed mb-4 font-light italic">"The first step to the rest of your life!"</p>
+            <p class="text-dsp-text/90 text-lg leading-relaxed mb-4">"The first step to the rest of your life!"</p>
             <p class="text-dsp-text font-semibold">Ash Pickett</p>
-            <p class="text-dsp-gold text-sm">3rd Year</p>
+            <p class="text-[#8B7500] text-sm">3rd Year</p>
           </div>
-          <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full purple-gradient shadow-lg hidden md:block z-10"></div>
+          <div class="absolute left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-dsp-gold hidden md:block z-10"></div>
           <div class="md:w-1/2 md:pr-12">
-            <div class="testimonial-photo w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-lg">
-              <img src="images/recruit-4-five-tree.png" alt="Brothers at an event" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy">
+            <div class="testimonial-photo w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-sm">
+              <img src="images/recruit-4-five-tree.png" alt="Brothers at an event" class="w-full h-full object-cover" loading="lazy">
             </div>
           </div>
         </div>
@@ -2284,14 +2168,14 @@
         <div class="testimonial-row relative flex flex-col md:flex-row items-center gap-8 mb-16 reveal">
           <div class="md:w-1/2 md:pr-12 md:text-right">
             <svg class="w-8 h-8 text-dsp-gold/30 mb-4 md:ml-auto" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-            <p class="text-dsp-text/90 text-lg leading-relaxed mb-4 font-light italic">"Attending Deltasig's recruitment was the best college decision I ever made. I was thoroughly excited to return to each night to be surrounded by the most genuine, intelligent, and fun-spirited people that I would eventually call my best friends."</p>
+            <p class="text-dsp-text/90 text-lg leading-relaxed mb-4">"Attending Deltasig's recruitment was the best college decision I ever made. I was thoroughly excited to return to each night to be surrounded by the most genuine, intelligent, and fun-spirited people that I would eventually call my best friends."</p>
             <p class="text-dsp-text font-semibold">Alexis Giller</p>
-            <p class="text-dsp-gold text-sm">Alumni, Former SVP</p>
+            <p class="text-[#8B7500] text-sm">Alumni, Former SVP</p>
           </div>
-          <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full gold-gradient shadow-lg hidden md:block z-10"></div>
+          <div class="absolute left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-dsp-gold hidden md:block z-10"></div>
           <div class="md:w-1/2 md:pl-12">
-            <div class="testimonial-photo w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-lg">
-              <img src="images/recruit-5-three-ivy.png" alt="Brothers portrait" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy">
+            <div class="testimonial-photo w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-sm">
+              <img src="images/recruit-5-three-ivy.png" alt="Brothers portrait" class="w-full h-full object-cover" loading="lazy">
             </div>
           </div>
         </div>
@@ -2300,14 +2184,14 @@
         <div class="testimonial-row relative flex flex-col md:flex-row-reverse items-center gap-8 reveal">
           <div class="md:w-1/2 md:pl-12 md:text-left">
             <svg class="w-8 h-8 text-dsp-gold/30 mb-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-            <p class="text-dsp-text/90 text-lg leading-relaxed mb-4 font-light italic">"After the first day of recruitment my freshman year, I left knowing that these were the kind of people that I wanted to surround myself with. It was a family of different kinds of people, all motivated and excited about the fraternity, words I still use to describe this group 4 years later."</p>
+            <p class="text-dsp-text/90 text-lg leading-relaxed mb-4">"After the first day of recruitment my freshman year, I left knowing that these were the kind of people that I wanted to surround myself with. It was a family of different kinds of people, all motivated and excited about the fraternity, words I still use to describe this group 4 years later."</p>
             <p class="text-dsp-text font-semibold">Jack Dunaway</p>
-            <p class="text-dsp-gold text-sm">Alumni, Former CSVP</p>
+            <p class="text-[#8B7500] text-sm">Alumni, Former CSVP</p>
           </div>
-          <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full purple-gradient shadow-lg hidden md:block z-10"></div>
+          <div class="absolute left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-dsp-gold hidden md:block z-10"></div>
           <div class="md:w-1/2 md:pr-12">
-            <div class="testimonial-photo w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-lg">
-              <img src="images/recruit-6-snowboard.jpeg" alt="Brothers snowboarding" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy">
+            <div class="testimonial-photo w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-sm">
+              <img src="images/recruit-6-snowboard.jpeg" alt="Brothers snowboarding" class="w-full h-full object-cover" loading="lazy">
             </div>
           </div>
         </div>
@@ -2322,9 +2206,9 @@
   <section id="brothers" class="py-16 sm:py-24 bg-dsp-darker relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-10 reveal">
-        <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">Our Members</p>
-        <h2 class="font-display text-4xl sm:text-5xl font-bold regal-text">Collegiate Brothers</h2>
-        <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6 mb-4"></div>
+        <p class="text-[#8B7500] text-sm mb-3">Our members</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-medium regal-text">Collegiate brothers</h2>
+        <div class="w-10 h-0.5 bg-dsp-gold mx-auto mt-6 mb-4"></div>
       </div>
 
       <!-- Mobile chip strip (sticky under 64px navbar) -->
@@ -2333,7 +2217,7 @@
       <div class="flex gap-8 lg:gap-12 items-start">
         <!-- Desktop sidebar -->
         <aside class="hidden lg:block w-60 shrink-0 sticky top-24 self-start">
-          <p class="text-dsp-gold tracking-[0.25em] uppercase text-xs font-semibold mb-5">Pledge Classes</p>
+          <p class="text-dsp-muted text-xs font-medium mb-3">Pledge classes</p>
           <nav id="brothers-sidebar" class="flex flex-col gap-1"></nav>
         </aside>
 
@@ -2351,9 +2235,9 @@
   <section id="leadership" class="py-16 sm:py-24 bg-dsp-darker relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-10 reveal">
-        <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">Our Leadership</p>
-        <h2 class="font-display text-4xl sm:text-5xl font-bold regal-text">Executive Committee & Faculty</h2>
-        <div class="w-20 h-0.5 gold-gradient mx-auto mt-6 mb-4"></div>
+        <p class="text-[#8B7500] text-sm mb-3">Our leadership</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-medium regal-text">Executive committee and faculty</h2>
+        <div class="w-10 h-0.5 bg-dsp-gold mx-auto mt-6 mb-4"></div>
         <p class="text-dsp-muted text-sm">17 student leaders &middot; 13 faculty brothers</p>
       </div>
 
@@ -2363,7 +2247,7 @@
       <div class="flex gap-8 lg:gap-12 items-start">
         <!-- Desktop sidebar -->
         <aside class="hidden lg:block w-60 shrink-0 sticky top-24 self-start">
-          <p class="text-dsp-gold tracking-[0.25em] uppercase text-xs font-semibold mb-5">Sections</p>
+          <p class="text-dsp-muted text-xs font-medium mb-3">Sections</p>
           <nav id="leadership-sidebar" class="flex flex-col gap-1"></nav>
         </aside>
 
@@ -2380,9 +2264,9 @@
   <section id="awards" class="py-24 sm:py-32 bg-dsp-dark relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16 reveal">
-        <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">Recognition</p>
-        <h2 class="font-display text-4xl sm:text-5xl font-bold regal-text">Chapter Awards</h2>
-        <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6"></div>
+        <p class="text-[#8B7500] text-sm mb-3">Recognition</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-medium regal-text">Chapter awards</h2>
+        <div class="w-10 h-0.5 bg-dsp-gold mx-auto mt-6"></div>
       </div>
       <!-- Chapter awards by year -->
       <div class="max-w-6xl mx-auto mb-28">
@@ -2392,8 +2276,8 @@
             <div class="grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
               <div class="p-7 sm:p-9 md:border-r border-dsp-gold/15">
                 <p class="award-level">National</p>
-                <h3 class="font-display text-[2.5rem] sm:text-5xl font-bold tracking-tight leading-none text-dsp-text mt-3">2023-2024</h3>
-                <div class="mt-5 mb-6"><div class="h-0.5 w-full origin-left scale-x-[0.12] regal-gradient-horizontal transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-x-100"></div></div>
+                <h3 class="font-display text-[2.5rem] sm:text-5xl font-medium tracking-tight leading-none text-dsp-text mt-3">2023-2024</h3>
+                <div class="mt-5 mb-6"><div class="h-0.5 w-10 bg-dsp-gold"></div></div>
                 <p class="text-dsp-text/80 leading-relaxed max-w-md">Kappa Mu received the R. Nelson Mitchell Award as the fraternity's outstanding collegiate chapter, the highest honor a Delta Sigma Pi chapter can earn.</p>
                 <!-- Photo slot: drop an image of the chapter accepting the award here, e.g.
                      <img src="images/gcc-2024.jpg" alt="Kappa Mu brothers accepting the R. Nelson Mitchell Award" class="mt-8 rounded-xl w-full aspect-[4/3] object-cover"> -->
@@ -2401,20 +2285,20 @@
               <div class="p-7 sm:p-9 flex items-center">
                 <ul class="stagger-rows grid sm:grid-cols-2 gap-x-8 gap-y-1 w-full">
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="R. Nelson Mitchell Outstanding Collegiate Chapter">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">R. Nelson Mitchell Outstanding Collegiate Chapter</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">R. Nelson Mitchell Outstanding Collegiate Chapter</span>
                 </li>
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Accredited Chapter">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Accredited Chapter</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">Accredited Chapter</span>
                 </li>
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Most Improved">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Most Improved</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">Most Improved</span>
                 </li>
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Scholastic Development">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Scholastic Development</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">Outstanding Scholastic Development</span>
                 </li>
                 </ul>
               </div>
@@ -2422,76 +2306,76 @@
           </div>
           <div class="award-card group glass-card relative overflow-hidden rounded-2xl p-7 sm:p-8 card-hover flex flex-col">
             <div class="award-glow"></div>
-            <h3 class="font-display text-4xl font-bold tracking-tight leading-none text-dsp-text">2022-2023</h3>
-            <div class="mt-5 mb-6"><div class="h-0.5 w-full origin-left scale-x-[0.12] bg-dsp-gold transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-x-100"></div></div>
+            <h3 class="font-display text-4xl font-medium tracking-tight leading-none text-dsp-text">2022-2023</h3>
+            <div class="mt-5 mb-6"><div class="h-0.5 w-10 bg-dsp-gold"></div></div>
             <ul class="stagger-rows space-y-1">
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Accredited Chapter">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Accredited Chapter</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">Accredited Chapter</span>
                 </li>
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Most Improved">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Most Improved</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">Most Improved</span>
                 </li>
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Alumni Relations">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Alumni Relations</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">Outstanding Alumni Relations</span>
                 </li>
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Scholastic Development">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Scholastic Development</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">Outstanding Scholastic Development</span>
                 </li>
             </ul>
             <p class="award-level mt-auto pt-6 border-t border-dsp-gold/15">National awards</p>
           </div>
           <div class="award-card group glass-card relative overflow-hidden rounded-2xl p-7 sm:p-8 card-hover flex flex-col">
             <div class="award-glow"></div>
-            <h3 class="font-display text-4xl font-bold tracking-tight leading-none text-dsp-text">2021-2022</h3>
-            <div class="mt-5 mb-6"><div class="h-0.5 w-full origin-left scale-x-[0.12] bg-dsp-gold transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-x-100"></div></div>
+            <h3 class="font-display text-4xl font-medium tracking-tight leading-none text-dsp-text">2021-2022</h3>
+            <div class="mt-5 mb-6"><div class="h-0.5 w-10 bg-dsp-gold"></div></div>
             <ul class="stagger-rows space-y-1">
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Accredited Chapter">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Accredited Chapter</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">Accredited Chapter</span>
                 </li>
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Service">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Service</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">Outstanding Service</span>
                 </li>
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Professional Activities">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Professional Activities</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">Outstanding Professional Activities</span>
                 </li>
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Scholastic Development">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Scholastic Development</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">Outstanding Scholastic Development</span>
                 </li>
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Alumni Relations">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Alumni Relations</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">Outstanding Alumni Relations</span>
                 </li>
             </ul>
             <p class="award-level mt-auto pt-6 border-t border-dsp-gold/15">National awards</p>
           </div>
           <div class="award-card group glass-card relative overflow-hidden rounded-2xl p-7 sm:p-8 card-hover flex flex-col">
             <div class="award-glow"></div>
-            <h3 class="font-display text-4xl font-bold tracking-tight leading-none text-dsp-text">2017-2018</h3>
-            <div class="mt-5 mb-6"><div class="h-0.5 w-full origin-left scale-x-[0.12] bg-dsp-gold transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-x-100"></div></div>
+            <h3 class="font-display text-4xl font-medium tracking-tight leading-none text-dsp-text">2017-2018</h3>
+            <div class="mt-5 mb-6"><div class="h-0.5 w-10 bg-dsp-gold"></div></div>
             <ul class="stagger-rows space-y-1">
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Chapter of Excellence">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Chapter of Excellence</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">Chapter of Excellence</span>
                 </li>
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Collegiate Chapter (Region)">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Collegiate Chapter (Region)</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">Outstanding Collegiate Chapter (Region)</span>
                 </li>
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Service (Region)">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Service (Region)</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">Outstanding Service (Region)</span>
                 </li>
                 <li class="award-row flex items-start gap-3 py-2.5 -mx-2 px-2 rounded-lg transition-colors duration-300" data-award="Outstanding Professional Activities (Region)">
-                  <span class="award-check mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]" aria-hidden="true"></span>
-                  <span class="text-dsp-text text-base leading-snug transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">Outstanding Professional Activities (Region)</span>
+                  <span class="award-check mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-dsp-gold transition-colors duration-200" aria-hidden="true"></span>
+                  <span class="text-dsp-text text-base leading-snug">Outstanding Professional Activities (Region)</span>
                 </li>
             </ul>
             <p class="award-level mt-auto pt-6 border-t border-dsp-gold/15">Regional awards</p>
@@ -2499,7 +2383,7 @@
         </div>
       </div>
       <!-- Individual Awards -->
-      <h3 class="font-display text-2xl font-bold regal-text text-center mb-10 reveal">Brother Awards</h3>
+      <h3 class="font-display text-2xl font-medium regal-text text-center mb-10 reveal">Brother awards</h3>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 stagger-cards" id="brother-awards-grid"></div>
     </div>
   </section>
@@ -2511,15 +2395,15 @@
   <section id="photos" class="py-24 sm:py-32 bg-dsp-darker relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12 reveal">
-        <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">Memories</p>
-        <h2 class="font-display text-4xl sm:text-5xl font-bold regal-text">Chapter Photos</h2>
-        <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6 mb-4"></div>
+        <p class="text-[#8B7500] text-sm mb-3">Memories</p>
+        <h2 class="font-display text-4xl sm:text-5xl font-medium regal-text">Chapter photos</h2>
+        <div class="w-10 h-0.5 bg-dsp-gold mx-auto mt-6 mb-4"></div>
       </div>
       <!-- Photo Tabs -->
       <div class="flex gap-2 justify-center mb-8">
-        <button class="photo-tab tab-btn active px-5 py-2 text-sm font-medium text-dsp-gold rounded-lg" data-tab="gallery">Gallery</button>
-        <button class="photo-tab tab-btn px-5 py-2 text-sm font-medium text-dsp-muted rounded-lg hover:text-dsp-gold" data-tab="pledge-classes">Pledge Classes</button>
-        <button class="photo-tab tab-btn px-5 py-2 text-sm font-medium text-dsp-muted rounded-lg hover:text-dsp-gold" data-tab="families">Families</button>
+        <button class="photo-tab tab-btn active px-4 py-2 text-sm font-medium text-[#8B7500] rounded-lg" data-tab="gallery">Gallery</button>
+        <button class="photo-tab tab-btn px-4 py-2 text-sm font-medium text-dsp-muted rounded-lg hover:text-dsp-text" data-tab="pledge-classes">Pledge classes</button>
+        <button class="photo-tab tab-btn px-4 py-2 text-sm font-medium text-dsp-muted rounded-lg hover:text-dsp-text" data-tab="families">Families</button>
       </div>
       <!-- Gallery Grid -->
       <div id="photo-gallery" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
@@ -2528,19 +2412,19 @@
       <!-- Families Grid (hidden by default) -->
       <div id="photo-families" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 hidden">
         <div class="glass-card rounded-2xl overflow-hidden card-hover group">
-          <div class="aspect-[16/9] sm:aspect-[4/3] overflow-hidden"><img src="images/family-royal.webp" alt="Royal Family" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy"></div>
+          <div class="aspect-[16/9] sm:aspect-[4/3] overflow-hidden"><img src="images/family-royal.webp" alt="Royal Family" class="w-full h-full object-cover" loading="lazy"></div>
           <div class="p-4 text-center"><p class="text-dsp-text font-semibold">Royal Family</p></div>
         </div>
         <div class="glass-card rounded-2xl overflow-hidden card-hover group">
-          <div class="aspect-[16/9] sm:aspect-[4/3] overflow-hidden"><img src="images/family-wanke.webp" alt="Wanke Family" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy"></div>
+          <div class="aspect-[16/9] sm:aspect-[4/3] overflow-hidden"><img src="images/family-wanke.webp" alt="Wanke Family" class="w-full h-full object-cover" loading="lazy"></div>
           <div class="p-4 text-center"><p class="text-dsp-text font-semibold">Wanke Family</p></div>
         </div>
         <div class="glass-card rounded-2xl overflow-hidden card-hover group">
-          <div class="aspect-[16/9] sm:aspect-[4/3] overflow-hidden"><img src="images/family-digiorgio.webp" alt="DiGiorgio Family" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy"></div>
+          <div class="aspect-[16/9] sm:aspect-[4/3] overflow-hidden"><img src="images/family-digiorgio.webp" alt="DiGiorgio Family" class="w-full h-full object-cover" loading="lazy"></div>
           <div class="p-4 text-center"><p class="text-dsp-text font-semibold">DiGiorgio Family</p></div>
         </div>
         <div class="glass-card rounded-2xl overflow-hidden card-hover group">
-          <div class="aspect-[16/9] sm:aspect-[4/3] overflow-hidden"><img src="images/family-barnhardt.webp" alt="Barnhardt Family" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy"></div>
+          <div class="aspect-[16/9] sm:aspect-[4/3] overflow-hidden"><img src="images/family-barnhardt.webp" alt="Barnhardt Family" class="w-full h-full object-cover" loading="lazy"></div>
           <div class="p-4 text-center"><p class="text-dsp-text font-semibold">Barnhardt Family</p></div>
         </div>
       </div>
@@ -2559,9 +2443,9 @@
     </div>
     <div class="absolute inset-0 bg-gradient-to-t from-[#1C1C2E] via-black/60 to-black/30 z-[1]"></div>
     <div class="relative z-10 text-center px-4">
-      <p class="text-dsp-gold tracking-[0.3em] uppercase text-sm mb-4 reveal">Alumni</p>
-      <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6 leading-tight reveal">"Deltasig is not just four years,<br>it's for life."</h2>
-      <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto reveal"></div>
+      <p class="text-dsp-gold text-sm mb-4 reveal">Alumni</p>
+      <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-medium text-white mb-6 leading-tight reveal">"Deltasig is not just four years,<br>it's for life."</h2>
+      <div class="w-10 h-0.5 bg-dsp-gold mx-auto reveal"></div>
     </div>
   </section>
 
@@ -2571,8 +2455,8 @@
       <div class="grid lg:grid-cols-2 gap-16 items-center mb-20">
         <!-- Left: Text -->
         <div class="reveal">
-          <p class="text-dsp-gold tracking-[0.2em] uppercase text-sm mb-3">Our Network</p>
-          <h3 class="font-display text-3xl sm:text-4xl font-bold mb-6 regal-text">1,000+ Alumni Strong</h3>
+          <p class="text-[#8B7500] text-sm mb-3">Our network</p>
+          <h3 class="font-display text-3xl sm:text-4xl font-medium mb-6 regal-text">A network of 1,000 alumni</h3>
           <div class="space-y-4 text-dsp-text/80 leading-relaxed">
             <p>The Kappa Mu chapter of Delta Sigma Pi is fortunate to have an expansive network of over 1,000 alumni brothers. Our alumni have gone on to be successful in many industries and roles, and can be found at a wide range of companies.</p>
             <p>Collegiate brothers have the unique ability to network and make connections with Kappa Mu alumni, with many leading to internship and post-graduation job opportunities.</p>
@@ -2582,21 +2466,21 @@
         <!-- Right: Stats -->
         <div class="reveal">
           <div class="grid grid-cols-2 gap-6">
-            <div class="glass-card rounded-2xl p-6 text-center group hover:border-dsp-gold/30 transition-all duration-500">
-              <p class="text-4xl sm:text-5xl font-bold text-dsp-text mb-2 counter purple-text-shadow" data-target="1000">0</p>
-              <p class="text-dsp-gold text-xs tracking-wider uppercase">Alumni Brothers</p>
+            <div class="glass-card rounded-2xl p-6 text-center">
+              <p class="font-display text-4xl sm:text-5xl font-medium text-dsp-text tabular-nums mb-2 counter" data-target="1000">0</p>
+              <p class="text-dsp-muted text-xs">Alumni brothers</p>
             </div>
-            <div class="glass-card rounded-2xl p-6 text-center group hover:border-dsp-purple/40 transition-all duration-500">
-              <p class="text-4xl sm:text-5xl font-bold text-dsp-text mb-2">26+</p>
-              <p class="text-dsp-purple text-xs tracking-wider uppercase">Top Companies</p>
+            <div class="glass-card rounded-2xl p-6 text-center">
+              <p class="font-display text-4xl sm:text-5xl font-medium text-dsp-text tabular-nums mb-2">26</p>
+              <p class="text-dsp-muted text-xs">Top companies</p>
             </div>
-            <div class="glass-card rounded-2xl p-6 text-center group hover:border-dsp-gold/30 transition-all duration-500">
-              <p class="text-4xl sm:text-5xl font-bold text-dsp-text mb-2">44</p>
-              <p class="text-dsp-gold text-xs tracking-wider uppercase">Years Strong</p>
+            <div class="glass-card rounded-2xl p-6 text-center">
+              <p class="font-display text-4xl sm:text-5xl font-medium text-dsp-text tabular-nums mb-2" data-since="1981">45</p>
+              <p class="text-dsp-muted text-xs">Years strong</p>
             </div>
-            <div class="glass-card rounded-2xl p-6 text-center group hover:border-dsp-purple/40 transition-all duration-500">
-              <p class="text-4xl sm:text-5xl font-bold text-dsp-text mb-2">200+</p>
-              <p class="text-dsp-purple text-xs tracking-wider uppercase">Chapters Nationwide</p>
+            <div class="glass-card rounded-2xl p-6 text-center">
+              <p class="font-display text-4xl sm:text-5xl font-medium text-dsp-text tabular-nums mb-2">200</p>
+              <p class="text-dsp-muted text-xs">Chapters nationwide</p>
             </div>
           </div>
         </div>
@@ -2605,33 +2489,33 @@
       <!-- What Alumni Get -->
       <div class="mb-20">
         <div class="text-center mb-12 reveal">
-          <p class="text-dsp-gold tracking-[0.2em] uppercase text-sm mb-3">Benefits</p>
-          <h3 class="font-display text-3xl sm:text-4xl font-bold regal-text">Why It Lasts a Lifetime</h3>
-          <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6"></div>
+          <p class="text-[#8B7500] text-sm mb-3">Benefits</p>
+          <h3 class="font-display text-3xl sm:text-4xl font-medium regal-text">Why it lasts a lifetime</h3>
+          <div class="w-10 h-0.5 bg-dsp-gold mx-auto mt-6"></div>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 stagger-cards">
           <div class="glass-card pillar-card rounded-2xl p-6 sm:p-8 group">
             <div class="pillar-glow"></div>
-            <div class="pillar-icon w-12 h-12 rounded-xl gold-gradient flex items-center justify-center mb-5 shadow-lg">
-              <svg class="w-6 h-6 text-[#1C1C2E]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+            <div class="pillar-icon w-12 h-12 rounded-lg bg-[#F5F3EF] border border-[#1C1C2E]/[0.08] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6 text-[#8B7500]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
             </div>
-            <h4 class="pillar-title font-display text-lg font-bold text-dsp-text mb-3">Mentorship Program</h4>
+            <h4 class="pillar-title font-display text-lg font-medium text-dsp-text mb-3">Mentorship program</h4>
             <p class="pillar-desc text-dsp-muted text-sm leading-relaxed">Annual alumni mentorship program pairing collegiate brothers with experienced alumni for career guidance and professional development.</p>
           </div>
           <div class="glass-card pillar-card rounded-2xl p-6 sm:p-8 group">
             <div class="pillar-glow"></div>
-            <div class="pillar-icon w-12 h-12 rounded-xl regal-gradient flex items-center justify-center mb-5 shadow-lg">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+            <div class="pillar-icon w-12 h-12 rounded-lg bg-[#F5F3EF] border border-[#1C1C2E]/[0.08] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6 text-[#8B7500]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
             </div>
-            <h4 class="pillar-title font-display text-lg font-bold text-dsp-text mb-3">Career Opportunities</h4>
+            <h4 class="pillar-title font-display text-lg font-medium text-dsp-text mb-3">Career opportunities</h4>
             <p class="pillar-desc text-dsp-muted text-sm leading-relaxed">Direct connections to internships and full-time positions through our vast alumni network spanning top companies across every industry.</p>
           </div>
           <div class="glass-card pillar-card rounded-2xl p-6 sm:p-8 group">
             <div class="pillar-glow"></div>
-            <div class="pillar-icon w-12 h-12 rounded-xl purple-gradient flex items-center justify-center mb-5 shadow-lg">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+            <div class="pillar-icon w-12 h-12 rounded-lg bg-[#F5F3EF] border border-[#1C1C2E]/[0.08] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6 text-[#8B7500]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
             </div>
-            <h4 class="pillar-title font-display text-lg font-bold text-dsp-text mb-3">Alumni Mixers</h4>
+            <h4 class="pillar-title font-display text-lg font-medium text-dsp-text mb-3">Alumni mixers</h4>
             <p class="pillar-desc text-dsp-muted text-sm leading-relaxed">Regular events bringing together collegiate and alumni brothers to strengthen bonds, share experiences, and celebrate the fraternity's legacy.</p>
           </div>
         </div>
@@ -2640,56 +2524,48 @@
       <!-- Photo Mosaic -->
       <div class="mb-20">
         <div class="text-center mb-12 reveal">
-          <p class="text-dsp-gold tracking-[0.2em] uppercase text-sm mb-3">Through The Years</p>
-          <h3 class="font-display text-3xl sm:text-4xl font-bold regal-text">Brotherhood Beyond Graduation</h3>
-          <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6"></div>
+          <p class="text-[#8B7500] text-sm mb-3">Through the years</p>
+          <h3 class="font-display text-3xl sm:text-4xl font-medium regal-text">Brotherhood beyond graduation</h3>
+          <div class="w-10 h-0.5 bg-dsp-gold mx-auto mt-6"></div>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 reveal">
           <div class="md:col-span-2 md:row-span-2 rounded-2xl overflow-hidden relative group">
-            <img src="images/alumni-3.jpg" alt="Graduation" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <img src="images/alumni-3.jpg" alt="Graduation" class="w-full h-full object-cover" loading="lazy">
           </div>
           <div class="rounded-2xl overflow-hidden relative group aspect-square">
-            <img src="images/alumni-2.jpeg" alt="Alumni event" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <img src="images/alumni-2.jpeg" alt="Alumni event" class="w-full h-full object-cover" loading="lazy">
           </div>
           <div class="rounded-2xl overflow-hidden relative group aspect-square">
-            <img src="images/alumni-4.jpeg" alt="Brotherhood" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <img src="images/alumni-4.jpeg" alt="Brotherhood" class="w-full h-full object-cover" loading="lazy">
           </div>
           <div class="rounded-2xl overflow-hidden relative group aspect-square">
-            <img src="images/alumni-5.jpg" alt="Alumni gathering" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <img src="images/alumni-5.jpg" alt="Alumni gathering" class="w-full h-full object-cover" loading="lazy">
           </div>
           <div class="rounded-2xl overflow-hidden relative group aspect-square">
-            <img src="images/alumni-6.jpg" alt="Senior sendoff" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <img src="images/alumni-6.jpg" alt="Senior sendoff" class="w-full h-full object-cover" loading="lazy">
           </div>
           <div class="md:col-span-2 rounded-2xl overflow-hidden relative group aspect-[2/1]">
-            <img src="images/alumni-8.jpg" alt="Chapter celebration" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <img src="images/alumni-8.jpg" alt="Chapter celebration" class="w-full h-full object-cover" loading="lazy">
           </div>
           <div class="md:col-span-2 rounded-2xl overflow-hidden relative group aspect-[2/1]">
-            <img src="images/alumni-7.jpg" alt="Alumni together" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <img src="images/alumni-7.jpg" alt="Alumni together" class="w-full h-full object-cover" loading="lazy">
           </div>
         </div>
       </div>
 
       <!-- Donate CTA -->
       <div class="glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden reveal">
-        <div class="absolute inset-0 bg-gradient-to-br from-dsp-gold/5 to-transparent"></div>
         <div class="relative z-10">
-          <h3 class="font-display text-2xl sm:text-3xl font-bold text-dsp-text mb-4">Support Our Chapter</h3>
+          <h3 class="font-display text-2xl sm:text-3xl font-medium text-dsp-text mb-4">Support our chapter</h3>
           <p class="text-dsp-muted max-w-xl mx-auto mb-8 leading-relaxed">Make a donation to Kappa Mu's Chapter Leadership Fund. Designate your gift for "Chapter Leadership Funds" under "Investing in: Kappa Mu" to directly support our brothers.</p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="https://www.deltasigmapi.org/giving-back/opportunities-to-give/donate" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full gold-gradient text-[#1C1C2E] font-semibold text-sm hover:shadow-lg hover:shadow-dsp-gold/20 transition-all hover:scale-105">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+            <a href="https://www.deltasigmapi.org/giving-back/opportunities-to-give/donate" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[10px] bg-dsp-gold text-[#1C1C2E] font-medium text-sm hover:bg-dsp-gold-dark transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
               Donate to Kappa Mu
             </a>
-            <a href="mailto:info@calpolydeltasig.com" class="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full border border-dsp-gold/30 text-dsp-gold font-semibold text-sm hover:bg-dsp-gold/10 transition-all">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
-              Contact Us
+            <a href="mailto:info@calpolydeltasig.com" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[10px] border border-[#1C1C2E]/[0.12] text-dsp-text font-medium text-sm hover:bg-[#F5F3EF] transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+              Contact us
             </a>
           </div>
         </div>
@@ -2707,27 +2583,27 @@
       <!-- ============ PASSWORD GATE ============ -->
       <div id="portal-gate" class="max-w-md mx-auto">
         <div class="text-center mb-10 reveal">
-          <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">Brothers Only</p>
-          <h2 class="font-display text-4xl sm:text-5xl font-bold regal-text">Portal</h2>
-          <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6 mb-4"></div>
-          <p class="text-dsp-muted">Enter the chapter password to access brother resources.</p>
+          <p class="text-[#8B7500] text-sm mb-3">Brothers only</p>
+          <h2 class="font-display text-4xl sm:text-5xl font-medium regal-text">Portal</h2>
+          <div class="w-10 h-0.5 bg-dsp-gold mx-auto mt-6 mb-4"></div>
+          <p class="text-dsp-muted">Enter the chapter password to open brother resources</p>
         </div>
 
         <div class="glass-card rounded-2xl p-8 sm:p-10 border border-dsp-gold/20 reveal">
           <!-- Lock icon -->
-          <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-dsp-gold/10 border border-dsp-gold/20 flex items-center justify-center">
-            <svg class="w-7 h-7 text-dsp-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <div class="w-14 h-14 mx-auto mb-6 rounded-full bg-[#F5F3EF] border border-[#1C1C2E]/[0.08] flex items-center justify-center">
+            <svg class="w-6 h-6 text-[#8B7500]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
             </svg>
           </div>
 
           <form id="portal-form" onsubmit="event.preventDefault(); checkPortalPassword();">
-            <label for="portal-password" class="block text-xs font-semibold text-dsp-text mb-2 tracking-wider uppercase">Chapter Password</label>
-            <input type="password" id="portal-password" autocomplete="off" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-dsp-text focus:outline-none focus:border-dsp-gold focus:ring-2 focus:ring-dsp-gold/20 transition-all" placeholder="Enter chapter password">
-            <p id="portal-error" class="text-red-500 text-xs mt-2 hidden">Incorrect password. Please try again.</p>
-            <button type="submit" class="w-full mt-5 px-6 py-3.5 bg-dsp-text text-white rounded-lg font-semibold text-sm tracking-wider uppercase hover:bg-dsp-gold transition-all flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 119 0v3.75M3.75 21.75h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H3.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
-              Unlock Portal
+            <label for="portal-password" class="block text-sm font-medium text-dsp-text mb-2">Chapter password</label>
+            <input type="password" id="portal-password" autocomplete="off" class="w-full px-4 py-3 bg-white border border-gray-200 rounded-lg text-dsp-text focus:outline-none focus:border-dsp-gold focus:ring-2 focus:ring-dsp-gold/20 transition-colors">
+            <p id="portal-error" class="text-red-600 text-sm mt-2 hidden">Incorrect password</p>
+            <button type="submit" class="w-full mt-5 px-6 py-3 bg-dsp-text text-white rounded-lg font-medium text-sm hover:bg-[#2A2A45] transition-colors flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 119 0v3.75M3.75 21.75h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H3.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+              Unlock portal
             </button>
           </form>
         </div>
@@ -2736,10 +2612,10 @@
       <!-- ============ PORTAL CONTENT (hidden until unlocked) ============ -->
       <div id="portal-content" class="hidden">
         <div class="text-center mb-16 reveal">
-          <p class="text-dsp-gold tracking-[0.25em] uppercase text-sm mb-3">Brothers Only</p>
-          <h2 class="font-display text-4xl sm:text-5xl font-bold regal-text">Links for Brothers</h2>
-          <div class="w-20 h-0.5 regal-gradient-horizontal mx-auto mt-6 mb-4"></div>
-          <p class="text-dsp-muted max-w-2xl mx-auto">Resources, forms, and databases for active Kappa Mu brothers.</p>
+          <p class="text-[#8B7500] text-sm mb-3">Brothers only</p>
+          <h2 class="font-display text-4xl sm:text-5xl font-medium regal-text">Links for brothers</h2>
+          <div class="w-10 h-0.5 bg-dsp-gold mx-auto mt-6 mb-4"></div>
+          <p class="text-dsp-muted max-w-2xl mx-auto">Resources, forms, and databases for active Kappa Mu brothers</p>
         </div>
 
         <!-- ========== FEATURED ACTION CARDS ========== -->
@@ -2747,48 +2623,48 @@
 
           <!-- Missing an Event -->
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSclWq4AcAu7nMj2KWH8WpHjCM2KydwMebb8q1zvrEDrXVtwDA/viewform" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-7 card-hover group block">
-            <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mb-5">
-              <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+            <div class="w-12 h-12 rounded-lg bg-[#F5F3EF] border border-[#1C1C2E]/[0.08] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6 text-[#8B7500]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
             </div>
-            <h3 class="font-display text-xl font-bold text-dsp-text mb-2">Missing an Event</h3>
+            <h3 class="font-display text-xl font-medium text-dsp-text mb-2">Missing an event</h3>
             <p class="text-dsp-muted text-sm mb-4 leading-relaxed">Fill out this form <strong>before</strong> the event start time so your absence can be tracked.</p>
-            <span class="text-dsp-gold text-sm font-semibold inline-flex items-center gap-2 group-hover:gap-3 transition-all">Submit Form <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg></span>
+            <span class="text-dsp-gold text-sm font-semibold inline-flex items-center gap-2 transition-colors">Submit form <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg></span>
           </a>
 
           <!-- Community Service Hours -->
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSc2QLLlIWoqDubfbWiwMV2TxZPy10Q_2kD0SevziZyPyvOnVQ/viewform" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-7 card-hover group block">
-            <div class="w-12 h-12 rounded-xl bg-dsp-gold/10 border border-dsp-gold/20 flex items-center justify-center mb-5">
-              <svg class="w-6 h-6 text-dsp-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="w-12 h-12 rounded-lg bg-[#F5F3EF] border border-[#1C1C2E]/[0.08] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6 text-[#8B7500]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             </div>
-            <h3 class="font-display text-xl font-bold text-dsp-text mb-2">Community Service Hours</h3>
+            <h3 class="font-display text-xl font-medium text-dsp-text mb-2">Community service hours</h3>
             <p class="text-dsp-muted text-sm mb-4 leading-relaxed">Submit your community service hours. All hours <strong>must</strong> be submitted within 1 week of the activity.</p>
-            <span class="text-dsp-gold text-sm font-semibold inline-flex items-center gap-2 group-hover:gap-3 transition-all">Submit Hours <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg></span>
+            <span class="text-dsp-gold text-sm font-semibold inline-flex items-center gap-2 transition-colors">Submit hours <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg></span>
           </a>
 
           <!-- Reimbursements -->
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSeND8s_Kfc3TmPyMRpzfOzPcCcXUcYIs9ktVoIeyQLJklTABQ/viewform" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-7 card-hover group block">
-            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-5">
-              <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 12a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V12zm-12 0h.008v.008H6V12z"/></svg>
+            <div class="w-12 h-12 rounded-lg bg-[#F5F3EF] border border-[#1C1C2E]/[0.08] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6 text-[#8B7500]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 12a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V12zm-12 0h.008v.008H6V12z"/></svg>
             </div>
-            <h3 class="font-display text-xl font-bold text-dsp-text mb-2">Reimbursements</h3>
+            <h3 class="font-display text-xl font-medium text-dsp-text mb-2">Reimbursements</h3>
             <p class="text-dsp-muted text-sm mb-4 leading-relaxed">Submit receipts for chapter reimbursements. Please include all relevant documentation.</p>
-            <span class="text-dsp-gold text-sm font-semibold inline-flex items-center gap-2 group-hover:gap-3 transition-all">Submit Receipt <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg></span>
+            <span class="text-dsp-gold text-sm font-semibold inline-flex items-center gap-2 transition-colors">Submit receipt <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg></span>
           </a>
 
           <!-- Alumni Database -->
           <a href="https://velvety-fudge-a30799.netlify.app/" target="_blank" rel="noopener noreferrer" class="glass-card rounded-2xl p-7 card-hover group block">
-            <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-5">
-              <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+            <div class="w-12 h-12 rounded-lg bg-[#F5F3EF] border border-[#1C1C2E]/[0.08] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6 text-[#8B7500]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
             </div>
-            <h3 class="font-display text-xl font-bold text-dsp-text mb-2">Alumni Database</h3>
+            <h3 class="font-display text-xl font-medium text-dsp-text mb-2">Alumni database</h3>
             <p class="text-dsp-muted text-sm mb-4 leading-relaxed">Search the Kappa Mu alumni network for mentors, referrals, and career connections.</p>
-            <span class="text-dsp-gold text-sm font-semibold inline-flex items-center gap-2 group-hover:gap-3 transition-all">Open Database <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg></span>
+            <span class="text-dsp-gold text-sm font-semibold inline-flex items-center gap-2 transition-colors">Open database <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg></span>
           </a>
         </div>
 
         <!-- ========== RESOURCE LINKS ========== -->
         <div class="mb-8">
-          <h3 class="font-display text-2xl font-bold text-dsp-text mb-2">Resources & Databases</h3>
+          <h3 class="font-display text-2xl font-medium text-dsp-text mb-2">Resources & Databases</h3>
           <div class="w-12 h-0.5 bg-dsp-gold mb-8"></div>
         </div>
 
@@ -2800,7 +2676,7 @@
         <div class="text-center mt-16">
           <button onclick="lockPortal()" class="text-dsp-muted text-sm hover:text-dsp-gold transition-colors inline-flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
-            Lock Portal
+            Lock portal
           </button>
         </div>
       </div>
@@ -2809,18 +2685,18 @@
   </div><!-- /portal page -->
 
   <!-- ======================== FOOTER ======================== -->
-  <footer class="py-16 bg-[#1C1C2E] border-t" style="border-image: linear-gradient(90deg, transparent, #CFB53B 25%, #6B3FB8 70%, #4B1D8A 90%, transparent) 1;">
+  <footer class="py-16 bg-[#1C1C2E] border-t border-dsp-gold/25">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid md:grid-cols-3 gap-12 mb-12">
         <div>
           <div class="mb-4">
-            <img src="images/WebsiteLogo-500w.png" alt="Delta Sigma Pi - Kappa Mu Chapter" class="h-14 object-contain brightness-100 drop-shadow-[0_1px_3px_rgba(0,0,0,0.3)]">
+            <img src="images/WebsiteLogo-500w.png" alt="Delta Sigma Pi - Kappa Mu Chapter" class="h-14 object-contain">
           </div>
           <p class="text-[#9CA3AF] text-sm leading-relaxed mb-4">The foremost professional business fraternity at Cal Poly SLO. Building future business leaders since 1981.</p>
           <p class="text-[#9CA3AF] text-xs leading-relaxed">Orfalea College of Business · Building 3<br>Cal Poly, San Luis Obispo, CA 93407</p>
         </div>
         <div>
-          <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+          <h4 class="text-white font-semibold mb-4">Quick links</h4>
           <div class="grid grid-cols-2 gap-2">
             <a href="#" class="nav-link text-[#9CA3AF] text-sm hover:text-dsp-gold transition-colors" data-page="home">Home</a>
             <a href="#" class="nav-link text-[#9CA3AF] text-sm hover:text-dsp-gold transition-colors" data-page="recruitment">Recruitment</a>
@@ -2835,17 +2711,17 @@
         <div>
           <h4 class="text-white font-semibold mb-4">Connect</h4>
           <div class="flex gap-3 mb-4">
-            <a href="https://www.instagram.com/calpolydeltasig/" target="_blank" class="w-10 h-10 rounded-full border border-dsp-gold/20 flex items-center justify-center text-dsp-gold hover:bg-dsp-gold hover:text-[#1C1C2E] transition-all">
+            <a href="https://www.instagram.com/calpolydeltasig/" target="_blank" class="w-10 h-10 rounded-full border border-dsp-gold/20 flex items-center justify-center text-dsp-gold hover:bg-dsp-gold hover:text-[#1C1C2E] transition-colors">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
             </a>
-            <a href="https://www.facebook.com/cpdeltasigmapi" target="_blank" class="w-10 h-10 rounded-full border border-dsp-gold/20 flex items-center justify-center text-dsp-gold hover:bg-dsp-gold hover:text-[#1C1C2E] transition-all">
+            <a href="https://www.facebook.com/cpdeltasigmapi" target="_blank" class="w-10 h-10 rounded-full border border-dsp-gold/20 flex items-center justify-center text-dsp-gold hover:bg-dsp-gold hover:text-[#1C1C2E] transition-colors">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
             </a>
-            <a href="https://www.linkedin.com/company/delta-sigma-pi/posts/?feedView=all" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-dsp-gold/20 flex items-center justify-center text-dsp-gold hover:bg-dsp-gold hover:text-[#1C1C2E] transition-all" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/company/delta-sigma-pi/posts/?feedView=all" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-dsp-gold/20 flex items-center justify-center text-dsp-gold hover:bg-dsp-gold hover:text-[#1C1C2E] transition-colors" aria-label="LinkedIn">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             </a>
-            <a href="mailto:info@calpolydeltasig.com" class="w-10 h-10 rounded-full border border-dsp-gold/20 flex items-center justify-center text-dsp-gold hover:bg-dsp-gold hover:text-[#1C1C2E] transition-all" aria-label="Email">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            <a href="mailto:info@calpolydeltasig.com" class="w-10 h-10 rounded-full border border-dsp-gold/20 flex items-center justify-center text-dsp-gold hover:bg-dsp-gold hover:text-[#1C1C2E] transition-colors" aria-label="Email">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
             </a>
           </div>
           <p class="text-[#9CA3AF] text-sm">@calpolydeltasig</p>
@@ -2858,8 +2734,8 @@
   </footer>
 
   <!-- Back to Top -->
-  <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full regal-gradient flex items-center justify-center shadow-lg z-40 opacity-0 translate-y-4 transition-all duration-300 hover:scale-110 cursor-pointer">
-    <svg class="w-5 h-5 text-[#1C1C2E]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-[#1C1C2E] flex items-center justify-center shadow-lg z-40 opacity-0 translate-y-4 transition-[opacity,transform] duration-300 cursor-pointer">
+    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
   </button>
 
   <!-- ======================== LIGHTBOX MODAL ======================== -->
@@ -3175,36 +3051,8 @@ window.addEventListener('popstate', () => {
 
 // ==================== PILLAR CARD 3D INTERACTIONS ====================
 document.querySelectorAll('.pillar-card').forEach(card => {
-  const glow = card.querySelector('.pillar-glow');
-  const img = card.querySelector('.pillar-img');
 
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    const px = ((e.clientX - rect.left) / rect.width) * 100;
-    const py = ((e.clientY - rect.top) / rect.height) * 100;
 
-    // 3D tilt
-    card.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 8}deg) translateY(-12px) scale(1.02)`;
-
-    // Cursor glow
-    if (glow) {
-      glow.style.background = `radial-gradient(circle 250px at ${px}% ${py}%, rgba(207,181,59,0.15), transparent 70%)`;
-    }
-
-    // Image parallax
-    if (img) {
-      img.style.transform = `scale(1.1) translate(${-x * 8}px, ${-y * 8}px)`;
-    }
-  });
-
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = '';
-    card.style.boxShadow = '';
-    if (glow) glow.style.background = '';
-    if (img) img.style.transform = '';
-  });
 });
 
 // ==================== GSAP ANIMATIONS ====================
@@ -3351,6 +3199,11 @@ function triggerPageAnimations(pageName) {
 }
 
 // ==================== COUNTERS ====================
+document.querySelectorAll('[data-since]').forEach(el => {
+  const years = new Date().getFullYear() - parseInt(el.dataset.since, 10);
+  if (el.dataset.target !== undefined) el.dataset.target = String(years); else el.textContent = String(years);
+});
+
 function triggerCounters() {
   document.querySelectorAll('.counter').forEach(el => {
     if (el.dataset.counted) return;
@@ -3363,7 +3216,7 @@ function triggerCounters() {
       const progress = Math.min(elapsed / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = Math.floor(eased * target);
-      el.textContent = current.toLocaleString() + '+';
+      el.textContent = current.toLocaleString();
       if (progress < 1) requestAnimationFrame(update);
     };
     requestAnimationFrame(update);
@@ -3569,15 +3422,12 @@ function renderAllBrothers() {
     header.id = 'brothers-' + cls.key;
     header.dataset.classKey = cls.key;
     header.className = 'brothers-section-header col-span-full flex items-center gap-4 scroll-mt-24 ' + (classIdx === 0 ? 'pt-0 pb-4' : 'pt-12 pb-4');
-    const dividerCls = classIdx % 2 === 0
-      ? 'from-dsp-gold/20 to-transparent'
-      : 'from-[#4B1D8A]/25 to-transparent';
     header.innerHTML = `
       <div>
-        <h3 class="font-display text-xl sm:text-2xl text-dsp-text font-semibold"><span class="text-dsp-gold mr-2">${cls.label.split(' ')[0]}</span>${cls.label.split(' ').slice(1).join(' ')}</h3>
+        <h3 class="font-display text-xl sm:text-2xl text-dsp-text font-medium"><span class="text-[#4B1D8A] mr-2">${cls.label.split(' ')[0]}</span>${cls.label.split(' ').slice(1).join(' ')}</h3>
         <p class="text-dsp-muted text-xs mt-1">${cls.season}</p>
       </div>
-      <div class="flex-1 h-px bg-gradient-to-r ${dividerCls}"></div>
+      <div class="flex-1 h-px bg-[#1C1C2E]/[0.08]"></div>
     `;
     container.appendChild(header);
 
@@ -3598,7 +3448,7 @@ function renderAllBrothers() {
         <div class="card-glow"></div>
         <div class="relative h-72 bg-gray-100 overflow-hidden">
           ${b.photo ? `<img src="${b.photo}" alt="${b.name}" class="brother-photo w-full h-full object-cover" loading="lazy" ${b.photoStyle ? `style="${b.photoStyle}"` : ''} onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">` : ''}
-          <div class="w-full h-full items-center justify-center bg-gradient-to-br from-dsp-gold/10 to-dsp-gold/5 ${b.photo ? 'hidden' : 'flex'} absolute inset-0"><span class="text-3xl font-bold gold-text">${getInitials(b.name)}</span></div>
+          <div class="w-full h-full items-center justify-center bg-[#F5F3EF] ${b.photo ? 'hidden' : 'flex'} absolute inset-0"><span class="font-display text-3xl font-medium gold-text">${getInitials(b.name)}</span></div>
         </div>
         <div class="p-4 relative z-[11]">
           <div class="flex items-center justify-between mb-1">
@@ -3606,38 +3456,12 @@ function renderAllBrothers() {
             ${linkedinIcon}
           </div>
           ${b.major ? `<p class="text-dsp-muted text-xs mb-2">${b.major}</p>` : ''}
-          ${b.family ? `<p class="text-dsp-muted text-xs"><span class="text-dsp-gold/60">Family:</span> ${b.family}</p>` : ''}
-          ${b.big ? `<p class="text-dsp-muted text-xs"><span class="text-dsp-gold/60">Big:</span> ${b.big}</p>` : ''}
-          ${b.hometown ? `<p class="text-dsp-muted text-xs"><span class="text-dsp-gold/60">From:</span> ${b.hometown}</p>` : ''}
+          ${b.family ? `<p class="text-dsp-muted text-xs"><span class="text-dsp-muted">Family:</span> ${b.family}</p>` : ''}
+          ${b.big ? `<p class="text-dsp-muted text-xs"><span class="text-dsp-muted">Big:</span> ${b.big}</p>` : ''}
+          ${b.hometown ? `<p class="text-dsp-muted text-xs"><span class="text-dsp-muted">From:</span> ${b.hometown}</p>` : ''}
         </div>
       `;
       container.appendChild(card);
-
-      // 3D tilt + cursor glow on mousemove
-      const isPurpleCard = ((parseInt(card.dataset.cardIndex, 10) + 1) % 3 === 0);
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 6}deg) translateY(-10px) scale(1.03)`;
-        if (isPurpleCard) {
-          card.style.boxShadow = `0 25px 60px rgba(0,0,0,0.12), 0 0 40px rgba(75,29,138,0.18)`;
-          card.style.borderColor = 'rgba(75,29,138,0.4)';
-        } else {
-          card.style.boxShadow = `0 25px 60px rgba(0,0,0,0.12), 0 0 40px rgba(207,181,59,0.1)`;
-          card.style.borderColor = 'rgba(207,181,59,0.35)';
-        }
-        const glow = card.querySelector('.card-glow');
-        if (glow) {
-          const glowColor = isPurpleCard ? 'rgba(75,29,138,0.12)' : 'rgba(207,181,59,0.08)';
-          glow.style.background = `radial-gradient(600px circle at ${e.clientX - rect.left}px ${e.clientY - rect.top}px, ${glowColor}, transparent 60%)`;
-        }
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg) translateY(0) scale(1)';
-        card.style.boxShadow = '';
-        card.style.borderColor = '';
-      });
     });
   });
 
@@ -3828,10 +3652,10 @@ function renderAllLeadership() {
     header.className = 'leadership-section-header col-span-full flex items-center gap-4 scroll-mt-24 ' + (sIdx === 0 ? 'pt-0 pb-4' : 'pt-12 pb-4');
     header.innerHTML = `
       <div>
-        <h3 class="font-display text-xl sm:text-2xl text-dsp-text font-semibold">${section}</h3>
+        <h3 class="font-display text-xl sm:text-2xl text-dsp-text font-medium">${section}</h3>
         <p class="text-dsp-muted text-xs mt-1">${members.length} ${members.length === 1 ? 'member' : 'members'}</p>
       </div>
-      <div class="flex-1 h-px bg-gradient-to-r from-dsp-gold/20 to-transparent"></div>
+      <div class="flex-1 h-px bg-[#1C1C2E]/[0.08]"></div>
     `;
     container.appendChild(header);
 
@@ -3854,14 +3678,14 @@ function renderAllLeadership() {
           <div class="card-glow"></div>
           <div class="relative h-72 bg-gray-100 overflow-hidden">
             <img src="${m.photo}" alt="${m.name}" class="brother-photo w-full h-full object-cover" loading="lazy" ${m.photoStyle ? `style="${m.photoStyle}"` : ''} onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-            <div class="w-full h-full items-center justify-center bg-gradient-to-br from-dsp-gold/10 to-dsp-gold/5 hidden absolute inset-0"><span class="text-3xl font-bold gold-text">${getInitials(m.name)}</span></div>
+            <div class="w-full h-full items-center justify-center bg-[#F5F3EF] hidden absolute inset-0"><span class="font-display text-3xl font-medium gold-text">${getInitials(m.name)}</span></div>
           </div>
           <div class="p-4 relative z-[11]">
             <div class="flex items-center justify-between mb-1">
               <p class="text-dsp-text font-semibold text-sm">${m.name}</p>
               ${linkedinIcon}
             </div>
-            <p class="text-dsp-gold text-xs">${m.role}</p>
+            <p class="text-[#8B7500] text-xs">${m.role}</p>
             ${m.subtitle ? `<p class="text-dsp-muted text-xs mt-1">${m.subtitle}</p>` : ''}
           </div>
         `;
@@ -3870,38 +3694,21 @@ function renderAllLeadership() {
         card.innerHTML = `
           <div class="card-glow"></div>
           <div class="flex items-center gap-4 p-4 relative z-[11]">
-            <div class="w-14 h-14 shrink-0 rounded-full bg-gradient-to-br from-dsp-gold/25 via-dsp-gold/15 to-dsp-gold/10 border border-dsp-gold/30 flex items-center justify-center">
-              <span class="font-display text-lg font-semibold gold-text">${getInitials(m.name)}</span>
+            <div class="w-14 h-14 shrink-0 rounded-full bg-[#F5F3EF] border border-[#1C1C2E]/[0.08] flex items-center justify-center">
+              <span class="font-display text-lg font-medium gold-text">${getInitials(m.name)}</span>
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2 mb-0.5">
                 <p class="text-dsp-text font-semibold text-sm truncate">${m.name}</p>
                 ${linkedinIcon}
               </div>
-              <p class="text-dsp-gold text-xs leading-tight">${m.role}</p>
+              <p class="text-[#8B7500] text-xs leading-tight">${m.role}</p>
               ${m.subtitle ? `<p class="text-dsp-muted text-[11px] mt-0.5 leading-tight">${m.subtitle}</p>` : ''}
             </div>
           </div>
         `;
       }
       container.appendChild(card);
-
-      // 3D tilt + cursor glow
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 6}deg) translateY(-10px) scale(1.03)`;
-        card.style.boxShadow = `0 25px 60px rgba(0,0,0,0.12), 0 0 40px rgba(207,181,59,0.1)`;
-        card.style.borderColor = 'rgba(207,181,59,0.35)';
-        const glow = card.querySelector('.card-glow');
-        if (glow) glow.style.background = `radial-gradient(600px circle at ${e.clientX - rect.left}px ${e.clientY - rect.top}px, rgba(207,181,59,0.08), transparent 60%)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg) translateY(0) scale(1)';
-        card.style.boxShadow = '';
-        card.style.borderColor = '';
-      });
     });
   });
 
@@ -4035,43 +3842,19 @@ BROTHER_AWARDS.forEach(award => {
     <div class="card-glow"></div>
     <div class="relative h-72 bg-gray-100 overflow-hidden">
       ${award.photo ? `<img src="${award.photo}" alt="${award.current}" class="brother-photo w-full h-full object-cover" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">` : ''}
-      <div class="w-full h-full items-center justify-center bg-gradient-to-br from-dsp-gold/10 to-dsp-gold/5 ${award.photo ? 'hidden' : 'flex'} absolute inset-0">
-        <span class="text-3xl font-bold gold-text">${initials}</span>
+      <div class="w-full h-full items-center justify-center bg-[#F5F3EF] ${award.photo ? 'hidden' : 'flex'} absolute inset-0">
+        <span class="font-display text-3xl font-medium gold-text">${initials}</span>
       </div>
     </div>
     <div class="p-4 relative z-[11]">
       <p class="text-dsp-text font-semibold text-sm mb-1">${award.name}</p>
-      ${award.desc ? `<p class="text-dsp-muted text-xs mb-2 italic">${award.desc}</p>` : ''}
+      ${award.desc ? `<p class="text-dsp-muted text-xs mb-2">${award.desc}</p>` : ''}
       <div class="space-y-1">
-        <p class="text-xs"><span class="text-dsp-gold">Current:</span> <span class="text-dsp-text">${award.current}</span></p>
+        <p class="text-xs"><span class="text-dsp-muted">Current:</span> <span class="text-dsp-text">${award.current}</span></p>
       </div>
     </div>
   `;
   awardsGrid.appendChild(card);
-
-  // 3D tilt + cursor glow
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 6}deg) translateY(-10px) scale(1.03)`;
-    card.style.boxShadow = `0 25px 60px rgba(0,0,0,0.12), 0 0 40px rgba(207,181,59,0.1)`;
-    card.style.borderColor = 'rgba(207,181,59,0.35)';
-    const glow = card.querySelector('.card-glow');
-    if (glow) {
-      const px = ((e.clientX - rect.left) / rect.width) * 100;
-      const py = ((e.clientY - rect.top) / rect.height) * 100;
-      glow.style.background = `radial-gradient(circle 300px at ${px}% ${py}%, rgba(207,181,59,0.12), transparent 70%)`;
-      glow.style.opacity = '1';
-    }
-  });
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = '';
-    card.style.boxShadow = '';
-    card.style.borderColor = '';
-    const glow = card.querySelector('.card-glow');
-    if (glow) glow.style.opacity = '0';
-  });
 });
 
 // Scroll-triggered entrance for award cards
@@ -4100,8 +3883,8 @@ awardsGrid.querySelectorAll('.brother-card').forEach(card => awardObserver.obser
     div.className = 'photo-item aspect-square cursor-pointer rounded-xl overflow-hidden relative group';
     div.onclick = () => openLightbox(i);
     div.innerHTML = `
-      <img src="${src}" alt="Chapter photo" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
-      <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300"></div>
+      <img src="${src}" alt="Chapter photo" class="w-full h-full object-cover" loading="lazy">
+      <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-200"></div>
     `;
     gallery.appendChild(div);
   });
@@ -4121,10 +3904,10 @@ awardsGrid.querySelectorAll('.brother-card').forEach(card => awardObserver.obser
       openLightbox(i, pcImages);
     };
     div.innerHTML = `
-      <img src="${pc.photo}" alt="${pc.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy">
+      <img src="${pc.photo}" alt="${pc.name}" class="w-full h-full object-cover" loading="lazy">
       <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
       <div class="absolute bottom-0 left-0 right-0 p-3">
-        <p class="text-white font-display font-bold text-sm drop-shadow-lg">${pc.name}</p>
+        <p class="text-white font-display font-medium text-sm drop-shadow-lg">${pc.name}</p>
       </div>
     `;
     grid.appendChild(div);
@@ -4233,14 +4016,14 @@ function renderPortalLinks(links) {
     a.innerHTML = `
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-9 h-9 rounded-lg bg-dsp-gold/10 flex items-center justify-center shrink-0 group-hover:bg-dsp-gold/20 transition-colors">
-          <svg class="w-4 h-4 text-dsp-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
+          <svg class="w-4 h-4 text-dsp-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
         </div>
         <div class="min-w-0">
           <span class="text-dsp-text font-semibold text-sm truncate block">${link.label}</span>
           ${link.description ? `<span class="text-dsp-muted text-xs truncate block">${link.description}</span>` : ''}
         </div>
       </div>
-      <svg class="w-4 h-4 text-dsp-muted group-hover:text-dsp-gold group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
+      <svg class="w-4 h-4 text-dsp-muted group-hover:text-[#8B7500] transition-colors shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
     `;
     grid.appendChild(a);
   });
@@ -4318,18 +4101,6 @@ function lockPortal() {
     try { sessionStorage.removeItem(PORTAL_TOKEN_KEY); } catch (e) {}
   }
 })();
-
-// ==================== AWARDS CARD GLOW ====================
-// Same cursor-following gold glow the brother cards use, minus the tilt so it
-// doesn't fight the CSS lift on .card-hover.
-document.querySelectorAll('.award-card').forEach(card => {
-  const glow = card.querySelector('.award-glow');
-  if (!glow) return;
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    glow.style.background = `radial-gradient(520px circle at ${e.clientX - rect.left}px ${e.clientY - rect.top}px, rgba(207,181,59,0.10), transparent 60%)`;
-  });
-});
 
 // Repeat wins: hovering an honor highlights the same honor across years.
 document.querySelectorAll('.award-row[data-award]').forEach(row => {
