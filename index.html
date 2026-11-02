@@ -1382,22 +1382,6 @@
     .recruit-hero .col-wrap.active .col-depth.d4 { -webkit-text-stroke-color: rgba(181, 154, 31, 0.18); }
 
     /* Decorative serif numeral label on each column */
-    .recruit-hero .col-num {
-      position: absolute;
-      top: 8%;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: 'Playfair Display', serif;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.35em;
-      color: rgba(181, 154, 31, 0.7);
-      text-transform: uppercase;
-      opacity: 0;
-      animation: fadeIn 1.2s 2.2s forwards;
-      white-space: nowrap;
-    }
-
     /* Dashed rule above + below each letter */
     .recruit-hero .col-rule-top,
     .recruit-hero .col-rule-bot {
@@ -1554,7 +1538,6 @@
         font-size: clamp(32px, 8.5vw, 48px) !important;
       }
       /* Hide numeral labels + rules on small screens — too cramped */
-      .recruit-hero .col-num { display: none !important; }
       .recruit-hero .col-rule-top,
       .recruit-hero .col-rule-bot,
       .recruit-hero .architrave,
@@ -1590,7 +1573,6 @@
     <!-- 3D Greek letters with extruded depth layers -->
     <div class="columns">
       <div class="col-wrap" id="recruit-wrap-1">
-        <span class="col-num">I · Delta</span>
         <span class="col-depth d4">Δ</span>
         <span class="col-depth d3">Δ</span>
         <span class="col-depth d2">Δ</span>
@@ -1598,7 +1580,6 @@
         <span class="column">Δ</span>
       </div>
       <div class="col-wrap" id="recruit-wrap-2">
-        <span class="col-num">II · Sigma</span>
         <span class="col-depth d4">Σ</span>
         <span class="col-depth d3">Σ</span>
         <span class="col-depth d2">Σ</span>
@@ -1606,7 +1587,6 @@
         <span class="column">Σ</span>
       </div>
       <div class="col-wrap" id="recruit-wrap-3">
-        <span class="col-num">III · Pi</span>
         <span class="col-depth d4">Π</span>
         <span class="col-depth d3">Π</span>
         <span class="col-depth d2">Π</span>
