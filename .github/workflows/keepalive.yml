@@ -33,9 +33,16 @@ on:
     # only 1 day apart). GitHub Actions cost is negligible (~15 min/month
     # of the 2000-min free allowance).
     - cron: '0 12 * * *'
+    # Monthly heartbeat commit (see the `heartbeat` job below).
+    - cron: '0 13 1 * *'
   # Manual trigger — used to test the workflow and to ping on demand
   # if Supabase ever auto-pauses unexpectedly.
   workflow_dispatch:
+    inputs:
+      heartbeat:
+        description: 'Also make the heartbeat commit (for testing)'
+        type: boolean
+        default: false
 
 jobs:
   ping:
@@ -75,3 +82,27 @@ jobs:
           fi
 
           echo "::notice::Keep-alive ping succeeded."
+
+  # ---------------------------------------------------------------------------
+  # GitHub disables scheduled workflows in a repo with no activity for 60
+  # days, which would silently stop the ping above. Once a month this job
+  # commits a one-line timestamp so the repo never looks inactive.
+  # "[skip netlify]" in the message stops Netlify from rebuilding the site.
+  # ---------------------------------------------------------------------------
+  heartbeat:
+    name: Monthly heartbeat commit
+    if: github.event.schedule == '0 13 1 * *' || (github.event_name == 'workflow_dispatch' && inputs.heartbeat)
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commit timestamp
+        run: |
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .github/heartbeat.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/heartbeat.txt
+          git commit -m "chore: monthly keep-alive heartbeat [skip netlify]"
+          git push
